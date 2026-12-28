@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Déclare les permissions et les écrans de l'application -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_evenement"
+        android:label="@string/nom_application"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@style/Theme.GestionEvenements">
+
+        <activity
+            android:name=".ui.auth.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".ui.auth.RegisterActivity" />
+        <activity android:name=".ui.evenements.ListeEvenementsActivity" />
+        <activity android:name=".ui.evenements.DetailEvenementActivity" />
+        <activity android:name=".ui.evenements.FormulaireEvenementActivity" />
+        <activity android:name=".ui.evenements.ParticipantsActivity" />
+        <activity android:name=".ui.profil.MesInscriptionsActivity" />
+    </application>
+</manifest>

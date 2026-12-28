@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thème Material 3 et styles communs -->
+<resources>
+    <style name="Theme.GestionEvenements" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primaire</item>
+        <item name="colorSecondary">@color/secondaire</item>
+    </style>
+
+    <style name="Champ" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <style name="Bouton" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+    </style>
+</resources>

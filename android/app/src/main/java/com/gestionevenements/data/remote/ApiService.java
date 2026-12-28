@@ -1,0 +1,46 @@
+package com.gestionevenements.data.remote;
+
+import com.gestionevenements.data.remote.dto.*;
+import com.gestionevenements.model.*;
+import java.util.List;
+import retrofit2.Call;
+import retrofit2.http.*;
+
+public interface ApiService {
+
+    @POST("api/auth/inscription")
+    Call<Void> inscription(@Body InscriptionRequete requete);
+
+    @POST("api/auth/connexion")
+    Call<ConnexionReponse> connexion(@Body ConnexionRequete requete);
+
+    @GET("api/evenements")
+    Call<List<Evenement>> listerEvenements();
+
+    @GET("api/evenements/{id}")
+    Call<Evenement> detailEvenement(@Path("id") long id);
+
+    @POST("api/evenements")
+    Call<Evenement> creerEvenement(@Body EvenementRequete requete);
+
+    @PUT("api/evenements/{id}")
+    Call<Evenement> modifierEvenement(@Path("id") long id, @Body EvenementRequete requete);
+
+    @DELETE("api/evenements/{id}")
+    Call<Void> supprimerEvenement(@Path("id") long id);
+
+    @POST("api/evenements/{id}/inscription")
+    Call<Void> sinscrire(@Path("id") long id);
+
+    @DELETE("api/evenements/{id}/inscription")
+    Call<Void> annulerInscription(@Path("id") long id);
+
+    @GET("api/evenements/{id}/participants")
+    Call<List<Inscription>> participants(@Path("id") long id);
+
+    @GET("api/mes-inscriptions")
+    Call<List<Evenement>> mesInscriptions();
+
+    @GET("api/categories")
+    Call<List<Categorie>> categories();
+}

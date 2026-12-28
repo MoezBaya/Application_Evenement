@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu de la liste des événements -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_mes_inscriptions"
+        android:title="@string/mes_inscriptions" />
+    <item
+        android:id="@+id/action_deconnexion"
+        android:title="@string/deconnexion" />
+</menu>

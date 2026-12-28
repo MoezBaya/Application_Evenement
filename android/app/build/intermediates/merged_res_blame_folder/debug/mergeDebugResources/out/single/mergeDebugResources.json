@@ -1,0 +1,46 @@
+[
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_item_evenement.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/item_evenement.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_liste_evenements.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_liste_evenements.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_login.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_ic_evenement.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/ic_evenement.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_register.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_liste_simple.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_liste_simple.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_formulaire_evenement.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_formulaire_evenement.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/xml_network_security_config.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_detail_evenement.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_detail_evenement.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/menu_menu_liste.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/menu/menu_liste.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_item_participant.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/item_participant.xml"
+    }
+]
