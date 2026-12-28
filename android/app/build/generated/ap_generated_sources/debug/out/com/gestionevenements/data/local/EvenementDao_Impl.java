@@ -1,0 +1,141 @@
+package com.gestionevenements.data.local;
+
+import androidx.annotation.NonNull;
+import androidx.room.EntityInsertAdapter;
+import androidx.room.RoomDatabase;
+import androidx.room.util.DBUtil;
+import androidx.room.util.SQLiteStatementUtil;
+import androidx.sqlite.SQLiteStatement;
+import java.lang.Class;
+import java.lang.Override;
+import java.lang.String;
+import java.lang.SuppressWarnings;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import javax.annotation.processing.Generated;
+import kotlin.Unit;
+
+@Generated("androidx.room.RoomProcessor")
+@SuppressWarnings({"unchecked", "deprecation", "removal"})
+public final class EvenementDao_Impl extends EvenementDao {
+  private final RoomDatabase __db;
+
+  private final EntityInsertAdapter<EvenementEntity> __insertAdapterOfEvenementEntity;
+
+  public EvenementDao_Impl(@NonNull final RoomDatabase __db) {
+    this.__db = __db;
+    this.__insertAdapterOfEvenementEntity = new EntityInsertAdapter<EvenementEntity>() {
+      @Override
+      @NonNull
+      protected String createQuery() {
+        return "INSERT OR ABORT INTO `evenements` (`id`,`titre`,`lieu`,`dateDebut`,`imageUrl`) VALUES (?,?,?,?,?)";
+      }
+
+      @Override
+      protected void bind(@NonNull final SQLiteStatement statement, final EvenementEntity entity) {
+        statement.bindLong(1, entity.id);
+        if (entity.titre == null) {
+          statement.bindNull(2);
+        } else {
+          statement.bindText(2, entity.titre);
+        }
+        if (entity.lieu == null) {
+          statement.bindNull(3);
+        } else {
+          statement.bindText(3, entity.lieu);
+        }
+        if (entity.dateDebut == null) {
+          statement.bindNull(4);
+        } else {
+          statement.bindText(4, entity.dateDebut);
+        }
+        if (entity.imageUrl == null) {
+          statement.bindNull(5);
+        } else {
+          statement.bindText(5, entity.imageUrl);
+        }
+      }
+    };
+  }
+
+  @Override
+  public void inserer(final List<EvenementEntity> evenements) {
+    DBUtil.performBlocking(__db, false, true, (_connection) -> {
+      __insertAdapterOfEvenementEntity.insert(_connection, evenements);
+      return null;
+    });
+  }
+
+  @Override
+  public void remplacer(final List<EvenementEntity> evenements) {
+    DBUtil.performBlocking(__db, false, true, (_connection) -> {
+      EvenementDao_Impl.super.remplacer(evenements);
+      return Unit.INSTANCE;
+    });
+  }
+
+  @Override
+  public List<EvenementEntity> lister() {
+    final String _sql = "SELECT * FROM evenements ORDER BY dateDebut";
+    return DBUtil.performBlocking(__db, true, false, (_connection) -> {
+      final SQLiteStatement _stmt = _connection.prepare(_sql);
+      try {
+        final int _columnIndexOfId = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "id");
+        final int _columnIndexOfTitre = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "titre");
+        final int _columnIndexOfLieu = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "lieu");
+        final int _columnIndexOfDateDebut = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "dateDebut");
+        final int _columnIndexOfImageUrl = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "imageUrl");
+        final List<EvenementEntity> _result = new ArrayList<EvenementEntity>();
+        while (_stmt.step()) {
+          final EvenementEntity _item;
+          _item = new EvenementEntity();
+          _item.id = _stmt.getLong(_columnIndexOfId);
+          if (_stmt.isNull(_columnIndexOfTitre)) {
+            _item.titre = null;
+          } else {
+            _item.titre = _stmt.getText(_columnIndexOfTitre);
+          }
+          if (_stmt.isNull(_columnIndexOfLieu)) {
+            _item.lieu = null;
+          } else {
+            _item.lieu = _stmt.getText(_columnIndexOfLieu);
+          }
+          if (_stmt.isNull(_columnIndexOfDateDebut)) {
+            _item.dateDebut = null;
+          } else {
+            _item.dateDebut = _stmt.getText(_columnIndexOfDateDebut);
+          }
+          if (_stmt.isNull(_columnIndexOfImageUrl)) {
+            _item.imageUrl = null;
+          } else {
+            _item.imageUrl = _stmt.getText(_columnIndexOfImageUrl);
+          }
+          _result.add(_item);
+        }
+        return _result;
+      } finally {
+        _stmt.close();
+      }
+    });
+  }
+
+  @Override
+  public void vider() {
+    final String _sql = "DELETE FROM evenements";
+    DBUtil.performBlocking(__db, false, true, (_connection) -> {
+      final SQLiteStatement _stmt = _connection.prepare(_sql);
+      try {
+        _stmt.step();
+        return null;
+      } finally {
+        _stmt.close();
+      }
+    });
+  }
+
+  @NonNull
+  public static List<Class<?>> getRequiredConverters() {
+    return Collections.emptyList();
+  }
+}

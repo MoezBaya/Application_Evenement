@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écran de connexion -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/noir">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:text="@string/nom_marque" style="@style/Marque" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingVertical="16dp" android:text="@string/slogan" android:textSize="18sp" android:textStyle="bold" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="24dp">
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="130dp" android:layout_marginHorizontal="3dp" android:background="@drawable/affiche_1" android:gravity="bottom|center_horizontal" android:paddingBottom="10dp" android:text="@string/affiche_concerts" android:textColor="@color/blanc" android:textSize="12sp" android:textStyle="bold" />
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="130dp" android:layout_marginHorizontal="3dp" android:background="@drawable/affiche_2" android:gravity="bottom|center_horizontal" android:paddingBottom="10dp" android:text="@string/affiche_ateliers" android:textColor="@color/blanc" android:textSize="12sp" android:textStyle="bold" />
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="130dp" android:layout_marginHorizontal="3dp" android:background="@drawable/affiche_3" android:gravity="bottom|center_horizontal" android:paddingBottom="10dp" android:text="@string/affiche_sport" android:textColor="@color/blanc" android:textSize="12sp" android:textStyle="bold" />
+<TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="130dp" android:layout_marginHorizontal="3dp" android:background="@drawable/affiche_4" android:gravity="bottom|center_horizontal" android:paddingBottom="10dp" android:text="@string/affiche_culture" android:textColor="@color/blanc" android:textSize="12sp" android:textStyle="bold" />
+</LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Champ"
+            android:hint="@string/email">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/champEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textEmailAddress" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Champ"
+            android:hint="@string/mot_de_passe">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/champMotDePasse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <ProgressBar
+            android:id="@+id/progression"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/boutonConnexion"
+            style="@style/Bouton"
+            android:text="@string/se_connecter" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/lienInscription"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/creer_compte" />
+    </LinearLayout>
+</ScrollView>

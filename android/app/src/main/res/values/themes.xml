@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<style name="Theme.GestionEvenements" parent="Theme.Material3.Dark.NoActionBar">
+<item name="colorPrimary">@color/primaire</item>
+<item name="colorOnPrimary">@color/blanc</item>
+<item name="colorSecondaryContainer">@color/tuile</item>
+<item name="android:colorBackground">@color/fond</item>
+<item name="colorSurface">@color/fond</item>
+<item name="colorSurfaceContainer">@color/fond</item>
+</style>
+<style name="Theme.GestionEvenements.Clair" parent="Theme.Material3.Light.NoActionBar">
+<item name="colorPrimary">@color/primaire</item>
+<item name="colorOnPrimary">@color/blanc</item>
+<item name="android:colorBackground">@color/blanc</item>
+<item name="colorSurface">@color/blanc</item>
+</style>
+<style name="Champ" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+<item name="android:layout_width">match_parent</item>
+<item name="android:layout_height">wrap_content</item>
+<item name="android:layout_marginBottom">8dp</item>
+</style>
+<style name="Bouton" parent="Widget.Material3.Button">
+<item name="android:layout_width">match_parent</item>
+<item name="android:layout_height">wrap_content</item>
+<item name="android:layout_marginTop">8dp</item>
+</style>
+<style name="Puce" parent="Widget.Material3.Button.OutlinedButton">
+<item name="android:layout_width">wrap_content</item>
+<item name="android:layout_height">wrap_content</item>
+<item name="android:layout_marginEnd">8dp</item>
+<item name="android:textColor">@color/blanc</item>
+</style>
+<style name="Marque" parent="">
+<item name="android:textSize">32sp</item>
+<item name="android:textStyle">bold</item>
+<item name="android:textColor">@color/blanc</item>
+<item name="android:fontFamily">sans-serif-medium</item>
+</style>
+<style name="TitreSection" parent="">
+<item name="android:textSize">18sp</item>
+<item name="android:textStyle">bold</item>
+<item name="android:padding">16dp</item>
+</style>
+<style name="Badge" parent="">
+<item name="android:background">@drawable/fond_badge</item>
+<item name="android:textColor">@color/blanc</item>
+<item name="android:textSize">12sp</item>
+<item name="android:textStyle">bold</item>
+<item name="android:paddingHorizontal">8dp</item>
+<item name="android:paddingVertical">3dp</item>
+</style>
+<style name="Arrondi" parent="">
+<item name="cornerFamily">rounded</item>
+<item name="cornerSize">12dp</item>
+</style>
+</resources>

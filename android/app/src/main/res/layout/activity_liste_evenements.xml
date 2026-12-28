@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+<ProgressBar android:id="@+id/progression" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:visibility="gone" />
+<androidx.coordinatorlayout.widget.CoordinatorLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+<androidx.core.widget.NestedScrollView android:id="@+id/ongletAccueil" android:layout_width="match_parent" android:layout_height="match_parent" >
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="88dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/nom_marque" style="@style/Marque" android:paddingHorizontal="16dp" android:paddingTop="16dp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/boutonVille" android:paddingHorizontal="16dp" android:paddingVertical="10dp" android:textSize="16sp" android:textStyle="bold" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/barreRechercheAccueil" android:layout_marginHorizontal="16dp" android:background="@drawable/fond_pilule" android:padding="16dp" android:text="@string/rechercher" android:textColor="@color/gris" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/categories" style="@style/TitreSection" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/lienVoirTout" android:text="@string/voir_tout" android:padding="16dp" />
+</LinearLayout>
+<androidx.recyclerview.widget.RecyclerView android:id="@+id/listeCategoriesAccueil" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" android:orientation="horizontal" android:clipToPadding="false" android:paddingHorizontal="10dp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/top_5" style="@style/TitreSection" android:id="@+id/titreTop" />
+<androidx.recyclerview.widget.RecyclerView android:id="@+id/listeTop" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" android:orientation="horizontal" android:clipToPadding="false" android:paddingHorizontal="10dp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/tous_les_evenements" style="@style/TitreSection"  />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteVide" android:gravity="center" android:padding="24dp" android:text="@string/liste_vide" android:visibility="gone" />
+<androidx.recyclerview.widget.RecyclerView android:id="@+id/listeTous" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"  />
+</LinearLayout>
+</androidx.core.widget.NestedScrollView>
+<androidx.core.widget.NestedScrollView android:id="@+id/ongletRecherche" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="88dp">
+<com.google.android.material.textfield.TextInputLayout style="@style/Champ" android:layout_marginHorizontal="12dp" android:layout_marginTop="12dp" android:hint="@string/rechercher">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/champRecherche" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="text"  />
+</com.google.android.material.textfield.TextInputLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingHorizontal="12dp">
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonDate" style="@style/Puce" android:text="@string/date"  />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonTri" style="@style/Puce" android:text="@string/tri_date"  />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonEffacer" style="@style/Puce" android:text="@string/effacer"  />
+</LinearLayout>
+<LinearLayout android:id="@+id/blocCategories" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/categories" style="@style/TitreSection"  />
+<androidx.recyclerview.widget.RecyclerView android:id="@+id/grilleCategories" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.GridLayoutManager" app:spanCount="2" android:paddingHorizontal="10dp" />
+</LinearLayout>
+<LinearLayout android:id="@+id/blocResultats" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteFiltre" style="@style/TitreSection" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteResultatsVide" android:gravity="center" android:padding="24dp" android:text="@string/liste_vide" android:visibility="gone" />
+<androidx.recyclerview.widget.RecyclerView android:id="@+id/listeResultats" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"  />
+</LinearLayout>
+</LinearLayout>
+</androidx.core.widget.NestedScrollView>
+<androidx.core.widget.NestedScrollView android:id="@+id/ongletFavoris" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="88dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/favoris" style="@style/TitreSection"  />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteFavorisVide" android:gravity="center" android:padding="24dp" android:text="@string/aucun_favori" android:visibility="gone" />
+<androidx.recyclerview.widget.RecyclerView android:id="@+id/listeFavoris" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"  />
+</LinearLayout>
+</androidx.core.widget.NestedScrollView>
+<androidx.core.widget.NestedScrollView android:id="@+id/ongletBillets" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="88dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mes_inscriptions" style="@style/TitreSection"  />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteBilletsVide" android:gravity="center" android:padding="24dp" android:text="@string/aucun_billet" android:visibility="gone" />
+<androidx.recyclerview.widget.RecyclerView android:id="@+id/listeBillets" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"  />
+</LinearLayout>
+</androidx.core.widget.NestedScrollView>
+<androidx.core.widget.NestedScrollView android:id="@+id/ongletProfil" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="88dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/profil" style="@style/TitreSection"  />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteNom" android:textSize="20sp" android:textStyle="bold" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteEmail" android:textColor="@color/gris" android:layout_marginBottom="24dp" />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonGererCategories" style="@style/Bouton" android:text="@string/gerer_categories"  />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonNouvelEvenement" style="@style/Bouton" android:text="@string/nouvel_evenement"  />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonDeconnexion" style="@style/Widget.Material3.Button.OutlinedButton" android:text="@string/deconnexion" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>
+</LinearLayout>
+</androidx.core.widget.NestedScrollView>
+<com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/boutonAjouter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_margin="16dp" android:src="@android:drawable/ic_input_add" app:backgroundTint="@color/primaire" app:tint="@color/blanc" android:contentDescription="@string/nouvel_evenement" android:visibility="gone" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
+<com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/navigation" android:layout_width="match_parent" android:layout_height="wrap_content" app:menu="@menu/menu_navigation" app:labelVisibilityMode="labeled" />
+</LinearLayout>

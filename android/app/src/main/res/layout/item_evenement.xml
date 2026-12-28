@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="10dp">
+<FrameLayout android:layout_width="match_parent" android:layout_height="190dp">
+<com.google.android.material.imageview.ShapeableImageView android:id="@+id/image" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:contentDescription="@null" app:shapeAppearanceOverlay="@style/Arrondi"  />
+<ImageButton android:id="@+id/boutonFavori" android:layout_width="40dp" android:layout_height="40dp" android:background="@drawable/fond_rond" android:src="@drawable/ic_coeur" android:contentDescription="@string/favoris" android:layout_gravity="top|end" android:layout_margin="10dp" />
+</FrameLayout>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/texteBadge" style="@style/Badge" android:layout_marginTop="8dp" android:visibility="gone" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteTitre" android:textSize="17sp" android:textStyle="bold" android:layout_marginTop="6dp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteDate" android:textColor="@color/gris" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteLieu" android:textColor="@color/gris" />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonAnnuler" style="@style/Bouton" android:text="@string/annuler_inscription" android:visibility="gone" />
+</LinearLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<color name="primaire">#0079CA</color>
+<color name="rose">#E8105E</color>
+<color name="fond">#0E1F29</color>
+<color name="tuile">#29444E</color>
+<color name="gris">#8FA3AD</color>
+<color name="blanc">#FFFFFF</color>
+<color name="noir">#000000</color>
+</resources>

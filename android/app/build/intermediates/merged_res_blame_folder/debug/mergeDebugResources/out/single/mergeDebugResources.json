@@ -1,0 +1,142 @@
+[
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_ic_retour.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/ic_retour.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_item_categorie.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/item_categorie.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_item_evenement_top.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/item_evenement_top.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_liste_simple.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_liste_simple.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_categories.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_categories.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_affiche_1.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/affiche_1.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/xml_network_security_config.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/xml/network_security_config.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/menu_menu_navigation.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/menu/menu_navigation.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_fond_rond.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/fond_rond.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_villes.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_villes.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_fond_tuile.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/fond_tuile.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_ic_evenement.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/ic_evenement.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_item_categorie_gestion.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/item_categorie_gestion.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_register.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_register.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_ic_accueil.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/ic_accueil.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_formulaire_evenement.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_formulaire_evenement.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_detail_evenement.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_detail_evenement.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_affiche_3.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/affiche_3.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_ic_partager.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/ic_partager.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_affiche_2.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/affiche_2.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_formulaire_categorie.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_formulaire_categorie.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_login.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_ic_billet.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/ic_billet.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_ic_coeur_plein.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/ic_coeur_plein.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_item_categorie_horizontale.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/item_categorie_horizontale.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_fond_badge.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/fond_badge.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_item_evenement.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/item_evenement.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_ic_loupe.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/ic_loupe.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_liste_evenements.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_liste_evenements.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_ic_profil.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/ic_profil.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_fond_pilule.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/fond_pilule.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_ic_coeur.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/ic_coeur.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_affiche_4.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/affiche_4.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_fond_image.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/fond_image.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_item_participant.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/item_participant.xml"
+    }
+]
