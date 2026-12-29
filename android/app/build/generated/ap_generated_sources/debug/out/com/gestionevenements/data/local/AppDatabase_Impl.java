@@ -29,12 +29,12 @@ public final class AppDatabase_Impl extends AppDatabase {
   @Override
   @NonNull
   protected RoomOpenDelegate createOpenDelegate() {
-    final RoomOpenDelegate _openDelegate = new RoomOpenDelegate(1, "b2dd7d36c75bb5678cacff583ad06a5f", "bdc6470fb1c0a5a527c27af0558f702c") {
+    final RoomOpenDelegate _openDelegate = new RoomOpenDelegate(2, "0e1dffe91022b18821c3b547da97fe9f", "045ac1d5589c636bbc7f34350f486307") {
       @Override
       public void createAllTables(@NonNull final SQLiteConnection connection) {
-        SQLite.execSQL(connection, "CREATE TABLE IF NOT EXISTS `evenements` (`id` INTEGER NOT NULL, `titre` TEXT, `lieu` TEXT, `dateDebut` TEXT, `imageUrl` TEXT, PRIMARY KEY(`id`))");
+        SQLite.execSQL(connection, "CREATE TABLE IF NOT EXISTS `evenements` (`id` INTEGER NOT NULL, `titre` TEXT, `lieu` TEXT, `dateDebut` TEXT, `imageUrl` TEXT, `dateFin` TEXT, `capacite` INTEGER NOT NULL, `placesRestantes` INTEGER NOT NULL, `categorieId` INTEGER NOT NULL, `categorieNom` TEXT, PRIMARY KEY(`id`))");
         SQLite.execSQL(connection, "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)");
-        SQLite.execSQL(connection, "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'b2dd7d36c75bb5678cacff583ad06a5f')");
+        SQLite.execSQL(connection, "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '0e1dffe91022b18821c3b547da97fe9f')");
       }
 
       @Override
@@ -64,12 +64,17 @@ public final class AppDatabase_Impl extends AppDatabase {
       @NonNull
       public RoomOpenDelegate.ValidationResult onValidateSchema(
           @NonNull final SQLiteConnection connection) {
-        final Map<String, TableInfo.Column> _columnsEvenements = new HashMap<String, TableInfo.Column>(5);
+        final Map<String, TableInfo.Column> _columnsEvenements = new HashMap<String, TableInfo.Column>(10);
         _columnsEvenements.put("id", new TableInfo.Column("id", "INTEGER", true, 1, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsEvenements.put("titre", new TableInfo.Column("titre", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsEvenements.put("lieu", new TableInfo.Column("lieu", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsEvenements.put("dateDebut", new TableInfo.Column("dateDebut", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         _columnsEvenements.put("imageUrl", new TableInfo.Column("imageUrl", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsEvenements.put("dateFin", new TableInfo.Column("dateFin", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsEvenements.put("capacite", new TableInfo.Column("capacite", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsEvenements.put("placesRestantes", new TableInfo.Column("placesRestantes", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsEvenements.put("categorieId", new TableInfo.Column("categorieId", "INTEGER", true, 0, null, TableInfo.CREATED_FROM_ENTITY));
+        _columnsEvenements.put("categorieNom", new TableInfo.Column("categorieNom", "TEXT", false, 0, null, TableInfo.CREATED_FROM_ENTITY));
         final Set<TableInfo.ForeignKey> _foreignKeysEvenements = new HashSet<TableInfo.ForeignKey>(0);
         final Set<TableInfo.Index> _indicesEvenements = new HashSet<TableInfo.Index>(0);
         final TableInfo _infoEvenements = new TableInfo("evenements", _columnsEvenements, _foreignKeysEvenements, _indicesEvenements);

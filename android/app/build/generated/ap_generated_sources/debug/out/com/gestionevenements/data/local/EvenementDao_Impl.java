@@ -29,7 +29,7 @@ public final class EvenementDao_Impl extends EvenementDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR ABORT INTO `evenements` (`id`,`titre`,`lieu`,`dateDebut`,`imageUrl`) VALUES (?,?,?,?,?)";
+        return "INSERT OR ABORT INTO `evenements` (`id`,`titre`,`lieu`,`dateDebut`,`imageUrl`,`dateFin`,`capacite`,`placesRestantes`,`categorieId`,`categorieNom`) VALUES (?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -54,6 +54,19 @@ public final class EvenementDao_Impl extends EvenementDao {
           statement.bindNull(5);
         } else {
           statement.bindText(5, entity.imageUrl);
+        }
+        if (entity.dateFin == null) {
+          statement.bindNull(6);
+        } else {
+          statement.bindText(6, entity.dateFin);
+        }
+        statement.bindLong(7, entity.capacite);
+        statement.bindLong(8, entity.placesRestantes);
+        statement.bindLong(9, entity.categorieId);
+        if (entity.categorieNom == null) {
+          statement.bindNull(10);
+        } else {
+          statement.bindText(10, entity.categorieNom);
         }
       }
     };
@@ -86,6 +99,11 @@ public final class EvenementDao_Impl extends EvenementDao {
         final int _columnIndexOfLieu = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "lieu");
         final int _columnIndexOfDateDebut = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "dateDebut");
         final int _columnIndexOfImageUrl = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "imageUrl");
+        final int _columnIndexOfDateFin = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "dateFin");
+        final int _columnIndexOfCapacite = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "capacite");
+        final int _columnIndexOfPlacesRestantes = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "placesRestantes");
+        final int _columnIndexOfCategorieId = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "categorieId");
+        final int _columnIndexOfCategorieNom = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "categorieNom");
         final List<EvenementEntity> _result = new ArrayList<EvenementEntity>();
         while (_stmt.step()) {
           final EvenementEntity _item;
@@ -110,6 +128,19 @@ public final class EvenementDao_Impl extends EvenementDao {
             _item.imageUrl = null;
           } else {
             _item.imageUrl = _stmt.getText(_columnIndexOfImageUrl);
+          }
+          if (_stmt.isNull(_columnIndexOfDateFin)) {
+            _item.dateFin = null;
+          } else {
+            _item.dateFin = _stmt.getText(_columnIndexOfDateFin);
+          }
+          _item.capacite = (int) (_stmt.getLong(_columnIndexOfCapacite));
+          _item.placesRestantes = _stmt.getLong(_columnIndexOfPlacesRestantes);
+          _item.categorieId = _stmt.getLong(_columnIndexOfCategorieId);
+          if (_stmt.isNull(_columnIndexOfCategorieNom)) {
+            _item.categorieNom = null;
+          } else {
+            _item.categorieNom = _stmt.getText(_columnIndexOfCategorieNom);
           }
           _result.add(_item);
         }

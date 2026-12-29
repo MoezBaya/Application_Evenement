@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<item android:id="@+id/onglet_accueil" android:title="@string/pour_toi" android:icon="@drawable/ic_accueil" />
+<item android:id="@+id/onglet_recherche" android:title="@string/recherche" android:icon="@drawable/ic_loupe" />
+<item android:id="@+id/onglet_favoris" android:title="@string/favoris" android:icon="@drawable/ic_coeur_plein" />
+<item android:id="@+id/onglet_billets" android:title="@string/billets" android:icon="@drawable/ic_billet" />
+<item android:id="@+id/onglet_profil" android:title="@string/profil" android:icon="@drawable/ic_profil" />
+</menu>
