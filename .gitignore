@@ -4,3 +4,4 @@ target/
 local.properties
 uploads/
 .idea/
+backend/target/
