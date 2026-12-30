@@ -65,14 +65,10 @@ public class CategorieAdapter extends RecyclerView.Adapter<CategorieAdapter.Vue>
         });
 
         if (vue.supprimer != null) {
-            vue.supprimer.setVisibility(
-                    auClicSupprimer == null ? View.GONE : View.VISIBLE
-            );
+            vue.supprimer.setVisibility(auClicSupprimer == null ? View.GONE : View.VISIBLE);
 
             if (auClicSupprimer != null) {
-                vue.supprimer.setOnClickListener(
-                        v -> auClicSupprimer.accept(categorie)
-                );
+                vue.supprimer.setOnClickListener(v -> auClicSupprimer.accept(categorie));
             }
         }
     }
@@ -90,7 +86,7 @@ public class CategorieAdapter extends RecyclerView.Adapter<CategorieAdapter.Vue>
         Vue(View vue) {
             super(vue);
             image = vue.findViewById(R.id.imageCategorie);
-            type = vue.findViewById(R.id.texteNomCategorie);   // ← CORRIGÉ
+            type = vue.findViewById(R.id.texteNomCategorie);
             supprimer = vue.findViewById(R.id.boutonSupprimerCategorie);
         }
     }

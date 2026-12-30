@@ -1,48 +1,49 @@
 package com.gestionevenements.service;
 
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
 import com.gestionevenements.exception.RegleMetierException;
 import com.gestionevenements.exception.RessourceNonTrouveeException;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.UUID;
-import java.util.regex.Pattern;
+import java.util.Map;
 
 @Service
 public class ImageService {
 
-    private static final Pattern NOM_VALIDE = Pattern.compile("[0-9a-f-]{36}\\.(jpg|png)");
+    private final Cloudinary cloudinary;
 
-    private final Path dossier;
-
-    public ImageService(@Value("${app.images.dossier}") String dossier) {
-        this.dossier = Path.of(dossier).toAbsolutePath().normalize();
+    public ImageService(Cloudinary cloudinary) {
+        this.cloudinary = cloudinary;
     }
 
-    /** Retourne le chemin relatif de l'image enregistrée. */
+    /** Retourne l'URL complète Cloudinary. */
     public String enregistrer(MultipartFile fichier) {
         try {
             byte[] contenu = fichier.getBytes();
-            String nom = UUID.randomUUID() + "." + extension(contenu);
-            Files.createDirectories(dossier);
-            Files.write(dossier.resolve(nom), contenu);
-            return "/api/images/" + nom;
+            String extension = extension(contenu);
+            Map<?, ?> result = cloudinary.uploader().upload(contenu, ObjectUtils.asMap(
+                    "folder", "gestion-evenements",
+                    "resource_type", "image",
+                    "format", extension
+            ));
+            return result.get("secure_url").toString();
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
     }
 
-    public Path trouver(String nom) {
-        Path chemin = dossier.resolve(nom);
-        if (!NOM_VALIDE.matcher(nom).matches() || !Files.isRegularFile(chemin)) {
-            throw new RessourceNonTrouveeException("Image introuvable");
-        }
-        return chemin;
+    /**
+     * Ancienne méthode utilisée par ImageController pour servir les images locales.
+     * Maintenant que les images sont sur Cloudinary, cette méthode n'est plus nécessaire
+     * pour le service d'images, mais si ImageController l'appelle encore, gardez-la
+     * avec une implémentation qui lance une exception (ou supprimez l'endpoint).
+     */
+    public java.nio.file.Path trouver(String nom) {
+        throw new RessourceNonTrouveeException("Image introuvable");
     }
 
     // Vérifie les premiers octets, pas le nom ni le type annoncé par le client
