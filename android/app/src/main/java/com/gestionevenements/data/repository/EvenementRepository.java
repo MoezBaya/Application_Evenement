@@ -147,4 +147,8 @@ public class EvenementRepository {
             }
         });
     }
+
+    public void basculerFavori(long id, boolean favori, Rappel<Void> rappel) {
+        AppelApi.executer(contexte, favori ? api.retirerFavori(id) : api.ajouterFavori(id), rappel);
+    }
 }

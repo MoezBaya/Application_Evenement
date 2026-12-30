@@ -24,6 +24,7 @@ public class DetailEvenementActivity extends BaseActivity {
     private long evenementId;
     private MaterialButton boutonInscription;
 
+
     @Override
     protected void onCreate(Bundle etat) {
         super.onCreate(etat);
@@ -77,13 +78,9 @@ public class DetailEvenementActivity extends BaseActivity {
 
     private void configurerFavori(Evenement e) {
         ImageButton bouton = findViewById(R.id.boutonFavori);
-        Preferences preferences = new Preferences(this);
-        bouton.setImageResource(preferences.estFavori(e.id)
-                ? R.drawable.ic_coeur_plein : R.drawable.ic_coeur);
-        bouton.setOnClickListener(v -> {
-            preferences.basculerFavori(e.id);
-            configurerFavori(e);
-        });
+        bouton.setImageResource(e.favori ? R.drawable.ic_coeur_plein : R.drawable.ic_coeur);
+        bouton.setOnClickListener(v -> viewModel.basculerFavori(
+                e.id, e.favori, () -> viewModel.chargerDetail(e.id)));
     }
 
     private void partager(Evenement e) {
@@ -95,7 +92,11 @@ public class DetailEvenementActivity extends BaseActivity {
 
     // Les boutons dépendent de l'inscription et du rôle
     private void afficherActions(Evenement e) {
-        boutonInscription.setText(e.inscrit ? R.string.annuler_inscription : R.string.sinscrire);
+        boolean complet = !e.inscrit && e.placesRestantes <= 0;
+        boutonInscription.setText(e.inscrit ? R.string.annuler_inscription
+                : complet ? R.string.complet : R.string.sinscrire);
+        boutonInscription.setEnabled(!complet);
+
         boutonInscription.setOnClickListener(v -> {
             if (e.inscrit) {
                 viewModel.annulerInscription(e.id, () -> viewModel.chargerDetail(e.id));

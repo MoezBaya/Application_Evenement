@@ -57,6 +57,16 @@
                 android:inputType="textPassword" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/role" />
+        <Spinner android:id="@+id/listeRoles" android:layout_width="match_parent" android:layout_height="48dp" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/blocCodeAdmin" style="@style/Champ"
+            android:hint="@string/code_admin" android:visibility="gone">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/champCodeAdmin" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textPassword" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <ProgressBar
             android:id="@+id/progression"
             android:layout_width="wrap_content"

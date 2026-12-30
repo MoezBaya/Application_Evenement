@@ -21,7 +21,10 @@ public class Evenement {
 
     private String titre;
     private String description;
-    private String lieu;
+
+    @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "VARCHAR(30)")
+    private Ville ville;
 
     @Column(name = "date_debut")
     private LocalDateTime dateDebut;

@@ -17,7 +17,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/** Tuiles de catégories. Le bouton "supprimer" n'apparaît que pour la gestion (admin). */
 public class CategorieAdapter extends RecyclerView.Adapter<CategorieAdapter.Vue> {
 
     private final List<Categorie> categories = new ArrayList<>();
@@ -25,7 +24,8 @@ public class CategorieAdapter extends RecyclerView.Adapter<CategorieAdapter.Vue>
     private final Consumer<Categorie> auClic;
     private final Consumer<Categorie> auClicSupprimer;
 
-    public CategorieAdapter(int disposition, Consumer<Categorie> auClic,
+    public CategorieAdapter(int disposition,
+                            Consumer<Categorie> auClic,
                             Consumer<Categorie> auClicSupprimer) {
         this.disposition = disposition;
         this.auClic = auClic;
@@ -40,21 +40,39 @@ public class CategorieAdapter extends RecyclerView.Adapter<CategorieAdapter.Vue>
 
     @NonNull
     @Override
-    public Vue onCreateViewHolder(@NonNull ViewGroup parent, int type) {
-        return new Vue(LayoutInflater.from(parent.getContext())
-                .inflate(disposition, parent, false));
+    public Vue onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View vue = LayoutInflater.from(parent.getContext())
+                .inflate(disposition, parent, false);
+        return new Vue(vue);
     }
 
     @Override
     public void onBindViewHolder(@NonNull Vue vue, int position) {
         Categorie categorie = categories.get(position);
-        vue.nom.setText(categorie.nom);
+
+        vue.type.setText(
+                categorie.type != null
+                        ? categorie.type.toString()
+                        : "AUTRE"
+        );
+
         Images.charger(vue.image, categorie.imageUrl);
-        vue.itemView.setOnClickListener(v -> auClic.accept(categorie));
+
+        vue.itemView.setOnClickListener(v -> {
+            if (auClic != null) {
+                auClic.accept(categorie);
+            }
+        });
+
         if (vue.supprimer != null) {
-            vue.supprimer.setVisibility(auClicSupprimer == null ? View.GONE : View.VISIBLE);
+            vue.supprimer.setVisibility(
+                    auClicSupprimer == null ? View.GONE : View.VISIBLE
+            );
+
             if (auClicSupprimer != null) {
-                vue.supprimer.setOnClickListener(v -> auClicSupprimer.accept(categorie));
+                vue.supprimer.setOnClickListener(
+                        v -> auClicSupprimer.accept(categorie)
+                );
             }
         }
     }
@@ -66,14 +84,15 @@ public class CategorieAdapter extends RecyclerView.Adapter<CategorieAdapter.Vue>
 
     static class Vue extends RecyclerView.ViewHolder {
         final ImageView image;
-        final TextView nom;
+        final TextView type;
         final View supprimer;
 
         Vue(View vue) {
             super(vue);
             image = vue.findViewById(R.id.imageCategorie);
-            nom = vue.findViewById(R.id.texteNomCategorie);
+            type = vue.findViewById(R.id.texteNomCategorie);   // ← CORRIGÉ
             supprimer = vue.findViewById(R.id.boutonSupprimerCategorie);
         }
     }
 }
+

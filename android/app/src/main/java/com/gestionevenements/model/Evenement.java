@@ -16,4 +16,6 @@ public class Evenement {
     public String organisateurNom;
     public String imageUrl;
     public boolean inscrit;
+    public Ville ville;
+    public boolean favori;
 }

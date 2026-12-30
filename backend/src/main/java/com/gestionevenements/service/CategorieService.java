@@ -3,6 +3,7 @@ package com.gestionevenements.service;
 import com.gestionevenements.dto.CategorieReponse;
 import com.gestionevenements.dto.CategorieRequete;
 import com.gestionevenements.entity.Categorie;
+import com.gestionevenements.entity.TypeCategorie;
 import com.gestionevenements.exception.RegleMetierException;
 import com.gestionevenements.exception.RessourceNonTrouveeException;
 import com.gestionevenements.repository.CategorieRepository;
@@ -24,19 +25,22 @@ public class CategorieService {
     }
 
     public CategorieReponse creer(CategorieRequete requete) {
-        String nom = requete.nom().trim();
-        if (categorieRepository.existsByNomIgnoreCase(nom)) {
+        TypeCategorie type = requete.type();
+        if (categorieRepository.existsByType(type)) {
             throw new RegleMetierException("Cette catégorie existe déjà");
         }
-        return enregistrer(new Categorie(), nom, requete.imageUrl());
+        return enregistrer(new Categorie(), requete);
     }
 
     public CategorieReponse modifier(Long id, CategorieRequete requete) {
-        String nom = requete.nom().trim();
-        if (categorieRepository.existsByNomIgnoreCaseAndIdNot(nom, id)) {
+        TypeCategorie type = requete.type();
+        if (!categorieRepository.existsById(id)) {
+            throw new RuntimeException(" càtegorie non trouvé ");
+        }
+        if (categorieRepository.existsByType(type)) {
             throw new RegleMetierException("Cette catégorie existe déjà");
         }
-        return enregistrer(trouver(id), nom, requete.imageUrl());
+        return enregistrer(trouver(id), requete);
     }
 
     public void supprimer(Long id) {
@@ -52,13 +56,15 @@ public class CategorieService {
                 .orElseThrow(() -> new RessourceNonTrouveeException("Catégorie introuvable"));
     }
 
-    private CategorieReponse enregistrer(Categorie categorie, String nom, String imageUrl) {
-        categorie.setNom(nom);
+    private CategorieReponse enregistrer(Categorie categorie, CategorieRequete requete) {
+        String imageUrl = requete.imageUrl();
+        categorie.setType(requete.type());
         categorie.setImageUrl(imageUrl == null || imageUrl.isBlank() ? null : imageUrl.trim());
         return convertir(categorieRepository.save(categorie));
     }
 
     private CategorieReponse convertir(Categorie c) {
-        return new CategorieReponse(c.getId(), c.getNom(), c.getImageUrl());
+        return new CategorieReponse(c.getId(), c.getImageUrl(), c.getType());
     }
+
 }

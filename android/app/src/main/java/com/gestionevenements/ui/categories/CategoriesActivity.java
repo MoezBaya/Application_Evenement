@@ -14,12 +14,16 @@ import com.gestionevenements.ui.CategorieAdapter;
 import com.gestionevenements.viewmodel.EvenementViewModel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-/** Gestion des catégories par l'administrateur. */
 public class CategoriesActivity extends BaseActivity {
 
     public static final String EXTRA_ID = "categorieId";
     public static final String EXTRA_NOM = "categorieNom";
     public static final String EXTRA_IMAGE = "categorieImage";
+
+    // CategoriesActivity.java
+    public static final String EXTRA_TYPE = "categorieType";
+// fi modifier(), zid
+
 
     private EvenementViewModel viewModel;
 
@@ -52,13 +56,13 @@ public class CategoriesActivity extends BaseActivity {
     private void modifier(Categorie categorie) {
         startActivity(new Intent(this, FormulaireCategorieActivity.class)
                 .putExtra(EXTRA_ID, categorie.id)
-                .putExtra(EXTRA_NOM, categorie.nom)
-                .putExtra(EXTRA_IMAGE, categorie.imageUrl));
+                .putExtra(EXTRA_IMAGE, categorie.imageUrl)
+                .putExtra(EXTRA_TYPE, categorie.type));
     }
 
     private void confirmerSuppression(Categorie categorie) {
         new MaterialAlertDialogBuilder(this)
-                .setMessage(getString(R.string.confirmer_suppression_categorie, categorie.nom))
+                .setMessage(getString(R.string.confirmer_suppression_categorie, categorie.type.toString()))
                 .setPositiveButton(R.string.supprimer,
                         (d, i) -> viewModel.supprimerCategorie(categorie.id))
                 .setNegativeButton(R.string.annuler, null)

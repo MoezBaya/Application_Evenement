@@ -3,6 +3,7 @@ package com.gestionevenements.data.local;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 import com.gestionevenements.model.Evenement;
+import com.gestionevenements.model.Ville;
 
 @Entity(tableName = "evenements")
 public class EvenementEntity {
@@ -18,6 +19,9 @@ public class EvenementEntity {
     public long placesRestantes;
     public long categorieId;
     public String categorieNom;
+    public String ville;
+    public boolean inscrit;
+    public boolean favori;
 
     public static EvenementEntity depuis(Evenement evenement) {
         EvenementEntity entite = new EvenementEntity();
@@ -31,6 +35,9 @@ public class EvenementEntity {
         entite.placesRestantes = evenement.placesRestantes;
         entite.categorieId = evenement.categorieId;
         entite.categorieNom = evenement.categorieNom;
+        entite.ville = evenement.ville != null ? evenement.ville.name() : null;
+        entite.inscrit = evenement.inscrit;
+        entite.favori = evenement.favori;
         return entite;
     }
 
@@ -46,6 +53,9 @@ public class EvenementEntity {
         evenement.placesRestantes = placesRestantes;
         evenement.categorieId = categorieId;
         evenement.categorieNom = categorieNom;
+        evenement.ville = ville != null ? Ville.valueOf(ville) : null;
+        evenement.inscrit = inscrit;
+        evenement.favori = favori;
         return evenement;
     }
 }

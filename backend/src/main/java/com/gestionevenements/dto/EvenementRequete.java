@@ -1,5 +1,6 @@
 package com.gestionevenements.dto;
 
+import com.gestionevenements.entity.Ville;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -15,9 +16,9 @@ public record EvenementRequete(
         @Size(max = 2000, message = "La description est trop longue")
         String description,
 
-        @NotBlank(message = "Le lieu est obligatoire")
-        @Size(max = 200, message = "Le lieu est trop long")
-        String lieu,
+
+        @NotNull(message = "La ville est obligatoire")
+        Ville ville ,
 
         @NotNull(message = "La date de début est obligatoire")
         LocalDateTime dateDebut,

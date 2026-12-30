@@ -8,12 +8,13 @@ import android.widget.EditText;
 import android.widget.ListView;
 
 import com.gestionevenements.R;
+import com.gestionevenements.model.Ville;
 import com.gestionevenements.ui.BaseActivity;
 import com.gestionevenements.util.Preferences;
 
 import java.util.ArrayList;
+import java.util.List;
 
-/** Choix de la ville parmi celles des événements. */
 public class VillesActivity extends BaseActivity {
 
     public static final String EXTRA_VILLES = "villes";
@@ -24,20 +25,24 @@ public class VillesActivity extends BaseActivity {
         setContentView(R.layout.activity_villes);
         activerRetour(findViewById(R.id.barre));
 
-        ArrayList<String> villes = getIntent().getStringArrayListExtra(EXTRA_VILLES);
-        ArrayList<String> choix = new ArrayList<>();
+        List<String> choix = new ArrayList<>();
         choix.add(getString(R.string.toutes_les_villes));
-        if (villes != null) {
-            choix.addAll(villes);
+        for (Ville ville : Ville.values()) {
+            choix.add(ville.libelle);
         }
         ArrayAdapter<String> adapter =
                 new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, choix);
         ListView liste = findViewById(R.id.listeVilles);
         liste.setAdapter(adapter);
         liste.setOnItemClickListener((parent, vue, position, id) -> {
-            String ville = adapter.getItem(position);
-            new Preferences(this).setVille(
-                    getString(R.string.toutes_les_villes).equals(ville) ? "" : ville);
+            String choisi = adapter.getItem(position);
+            String nom = "";
+            for (Ville ville : Ville.values()) {
+                if (ville.libelle.equals(choisi)) {
+                    nom = ville.name();
+                }
+            }
+            new Preferences(this).setVille(nom);
             finish();
         });
 

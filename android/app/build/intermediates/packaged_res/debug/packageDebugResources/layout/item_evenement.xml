@@ -8,5 +8,7 @@
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteTitre" android:textSize="17sp" android:textStyle="bold" android:layout_marginTop="6dp" />
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteDate" android:textColor="@color/gris" />
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteLieu" android:textColor="@color/gris" />
-<com.google.android.material.button.MaterialButton android:id="@+id/boutonAnnuler" style="@style/Bouton" android:text="@string/annuler_inscription" android:visibility="gone" />
-</LinearLayout>
+    <TextView android:id="@+id/textePlaces" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textStyle="bold" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/boutonInscription"
+        style="@style/Bouton" android:text="@string/sinscrire" /></LinearLayout>

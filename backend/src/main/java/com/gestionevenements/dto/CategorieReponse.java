@@ -1,4 +1,6 @@
 package com.gestionevenements.dto;
 
-public record CategorieReponse(Long id, String nom, String imageUrl) {
+import com.gestionevenements.entity.TypeCategorie;
+
+public record CategorieReponse(Long id, String imageUrl , TypeCategorie type) {
 }

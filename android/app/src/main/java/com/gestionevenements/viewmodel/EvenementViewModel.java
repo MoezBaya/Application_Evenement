@@ -177,4 +177,17 @@ public class EvenementViewModel extends BaseViewModel {
             afficher(message);
         }
     }
+
+    public void basculerFavori(long id, boolean favori, Runnable ensuite) {
+        debut();
+        repository.basculerFavori(id, favori, rappel(rien -> ensuite.run()));
+    }
+
+    public void sinscrire(long id, Runnable ensuite) {
+        debut();
+        repository.sinscrire(id, rappel(rien -> {
+            afficher(R.string.inscription_reussie);
+            ensuite.run();
+        }));
+    }
 }

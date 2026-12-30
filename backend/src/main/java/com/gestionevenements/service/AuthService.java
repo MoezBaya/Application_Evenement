@@ -3,6 +3,7 @@ package com.gestionevenements.service;
 import com.gestionevenements.dto.ConnexionReponse;
 import com.gestionevenements.dto.ConnexionRequete;
 import com.gestionevenements.dto.InscriptionCompteRequete;
+import com.gestionevenements.entity.Role;
 import com.gestionevenements.entity.Utilisateur;
 import com.gestionevenements.exception.EmailDejaUtiliseException;
 import com.gestionevenements.exception.IdentifiantsInvalidesException;
@@ -11,6 +12,7 @@ import com.gestionevenements.repository.UtilisateurRepository;
 import com.gestionevenements.security.JwtUtil;
 import java.nio.charset.StandardCharsets;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +23,8 @@ public class AuthService {
     private final UtilisateurRepository utilisateurRepository;
     private final PasswordEncoder encodeur;
     private final JwtUtil jwtUtil;
+    @Value("${app.admin.code:}")
+    private String codeAdmin;
 
     public void inscrire(InscriptionCompteRequete requete) {
         String email = requete.email().trim().toLowerCase();
@@ -34,6 +38,7 @@ public class AuthService {
         utilisateur.setEmail(email);
         utilisateur.setNomComplet(requete.nomComplet().trim());
         utilisateur.setMotDePasseHash(encodeur.encode(requete.motDePasse()));
+        utilisateur.setRole(choisirRole(requete));
         utilisateurRepository.save(utilisateur);
     }
 
@@ -46,5 +51,16 @@ public class AuthService {
         String token = jwtUtil.genererToken(utilisateur.getEmail());
         return new ConnexionReponse(token, utilisateur.getId(), utilisateur.getNomComplet(),
                 utilisateur.getEmail(), utilisateur.getRole().name());
+    }
+
+    private Role choisirRole(InscriptionCompteRequete requete) {
+        if (requete.role() == null) {
+            return Role.UTILISATEUR;
+        }
+        if (requete.role() == Role.ADMIN
+                && (codeAdmin.isBlank() || !codeAdmin.equals(requete.codeAdmin()))) {
+            throw new RegleMetierException("Code administrateur incorrect");
+        }
+        return requete.role();
     }
 }

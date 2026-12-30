@@ -3958,10 +3958,12 @@ id action_bar_subtitle
 id action_bar_title
 id action_container
 id action_context_bar
+id action_deconnexion
 id action_divider
 id action_image
 id action_menu_divider
 id action_menu_presenter
+id action_mes_inscriptions
 id action_mode_bar
 id action_mode_bar_stub
 id action_mode_close_button
@@ -4000,6 +4002,7 @@ id beginning
 id below
 id bestChoice
 id blocCategories
+id blocCodeAdmin
 id blocResultats
 id blocking
 id bottom
@@ -4008,7 +4011,6 @@ id bounceBoth
 id bounceEnd
 id bounceStart
 id boutonAjouter
-id boutonAnnuler
 id boutonChoisirImage
 id boutonConnexion
 id boutonDate
@@ -4043,13 +4045,12 @@ id chain
 id chain2
 id chains
 id champCapacite
+id champCodeAdmin
 id champConfirmation
 id champDescription
 id champEmail
-id champLieu
 id champMotDePasse
 id champNom
-id champNomCategorie
 id champRecherche
 id champTitre
 id champVille
@@ -4198,13 +4199,15 @@ id listMode
 id list_item
 id liste
 id listeBillets
-id listeCategories
 id listeCategoriesAccueil
 id listeFavoris
 id listeResultats
+id listeRoles
 id listeTop
 id listeTous
+id listeTypes
 id listeVilles
+id listeWilayas
 id m3_side_sheet
 id marquee
 id masked
@@ -4458,6 +4461,7 @@ id texteLieu
 id texteNom
 id texteNomCategorie
 id texteParticipant
+id textePlaces
 id texteRang
 id texteResultatsVide
 id texteTitre
@@ -4489,6 +4493,7 @@ id transition_position
 id transition_scene_layoutid_cache
 id transition_transform
 id triangle
+id typeCategorie
 id unchecked
 id uniform
 id unlabeled
@@ -4734,6 +4739,7 @@ layout select_dialog_item_material
 layout select_dialog_multichoice_material
 layout select_dialog_singlechoice_material
 layout support_simple_spinner_dropdown_item
+menu menu_liste
 menu menu_navigation
 plurals mtrl_badge_content_description
 string abc_action_bar_home_description
@@ -4807,6 +4813,7 @@ string chercher_ville
 string choisir_image
 string choisir_ville
 string clear_text_end_icon_content_description
+string code_admin
 string complet
 string compte_cree
 string confirmation
@@ -4997,6 +5004,7 @@ string recherche
 string rechercher
 string resultats
 string retour
+string role
 string se_connecter
 string search_menu_title
 string searchbar_scrolling_view_behavior
@@ -5015,6 +5023,8 @@ string tous_les_evenements
 string toutes_les_villes
 string tri_date
 string tri_popularite
+string type_categorie
+string ville
 string voir_participants
 string voir_tout
 style AlertDialog_AppCompat

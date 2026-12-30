@@ -16,6 +16,11 @@ public interface ApiService {
     @POST("api/auth/inscription")
     Call<Void> inscription(@Body InscriptionRequete requete);
 
+    @POST("api/evenements/{id}/favori")
+    Call<Void> ajouterFavori(@Path("id") long id);
+    @DELETE("api/evenements/{id}/favori")
+    Call<Void> retirerFavori(@Path("id") long id);
+
     @POST("api/auth/connexion")
     Call<ConnexionReponse> connexion(@Body ConnexionRequete requete);
 

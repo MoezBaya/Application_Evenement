@@ -1,14 +1,14 @@
 package com.gestionevenements.model;
 
-/** Catégorie d'événement. */
-public class Categorie {
-    public long id;
-    public String nom;
-    public String imageUrl;
 
-    // Texte affiché dans la liste déroulante
+public class Categorie {
+
+    public long id;
+    public String imageUrl;
+    public TypeCategorie type;
+
     @Override
     public String toString() {
-        return nom;
+        return type == null ? "":  type.libelle ;
     }
 }

@@ -1,12 +1,18 @@
 package com.gestionevenements.data.remote.dto;
 
-/** Catégorie à créer ou modifier. */
-public class CategorieRequete {
-    public String nom;
-    public String imageUrl;
+import com.gestionevenements.model.TypeCategorie;
 
-    public CategorieRequete(String nom, String imageUrl) {
-        this.nom = nom;
+public class CategorieRequete {
+
+    public String imageUrl;
+    public TypeCategorie type;
+
+    public CategorieRequete( String imageUrl, TypeCategorie type) {
         this.imageUrl = imageUrl;
+        this.type = type;
+    }
+
+    public CategorieRequete() {
+
     }
 }

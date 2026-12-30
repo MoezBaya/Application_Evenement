@@ -3,8 +3,10 @@ package com.gestionevenements.ui.profil;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.gestionevenements.R;
 import com.gestionevenements.ui.BaseActivity;
 import com.gestionevenements.ui.evenements.DetailEvenementActivity;
@@ -27,16 +29,18 @@ public class MesInscriptionsActivity extends BaseActivity {
 
         viewModel = new ViewModelProvider(this).get(EvenementViewModel.class);
         EvenementAdapter adapter = new EvenementAdapter(
+                R.layout.item_evenement,
                 e -> {
                     Intent intent = new Intent(this, DetailEvenementActivity.class);
                     intent.putExtra(Constantes.EXTRA_EVENEMENT_ID, e.id);
                     startActivity(intent);
                 },
-                e -> viewModel.annulerInscription(e.id, viewModel::chargerMesInscriptions));
+                e -> viewModel.annulerInscription(e.id, viewModel::chargerMesInscriptions),
+                e -> viewModel.basculerFavori(e.id, e.favori, viewModel::chargerMesInscriptions));
         ((RecyclerView) findViewById(R.id.liste)).setAdapter(adapter);
 
         observerEtat(viewModel, findViewById(R.id.progression));
-        viewModel.getEvenements().observe(this, liste -> {
+        viewModel.getInscriptions().observe(this, liste -> {
             adapter.afficher(liste);
             findViewById(R.id.texteVide)
                     .setVisibility(liste.isEmpty() ? View.VISIBLE : View.GONE);

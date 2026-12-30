@@ -1,15 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-<com.google.android.material.appbar.MaterialToolbar android:id="@+id/barre" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" app:title="@string/nouvelle_categorie" />
-<ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
-<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-<com.google.android.material.textfield.TextInputLayout style="@style/Champ" android:hint="@string/nom_categorie">
-<com.google.android.material.textfield.TextInputEditText android:id="@+id/champNomCategorie" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textCapSentences" android:maxLength="50" />
-</com.google.android.material.textfield.TextInputLayout>
-<com.google.android.material.imageview.ShapeableImageView android:id="@+id/apercuImage" android:layout_width="match_parent" android:layout_height="180dp" android:scaleType="centerCrop" android:contentDescription="@null" app:shapeAppearanceOverlay="@style/Arrondi"  />
-<com.google.android.material.button.MaterialButton android:id="@+id/boutonChoisirImage" style="@style/Widget.Material3.Button.OutlinedButton" android:text="@string/choisir_image" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="8dp" />
-<ProgressBar android:id="@+id/progression" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:visibility="gone" />
-<com.google.android.material.button.MaterialButton android:id="@+id/boutonEnregistrer" style="@style/Bouton" android:text="@string/enregistrer"  />
-</LinearLayout>
-</ScrollView>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/barre"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:title="@string/nouvelle_categorie" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/type_categorie" />
+
+            <Spinner
+                android:id="@+id/listeTypes"
+                android:layout_width="match_parent"
+                android:layout_height="48dp" />
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/apercuImage"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:scaleType="centerCrop"
+                android:contentDescription="@null"
+                app:shapeAppearanceOverlay="@style/Arrondi" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/boutonChoisirImage"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="8dp"
+                android:text="@string/choisir_image" />
+
+            <ProgressBar
+                android:id="@+id/progression"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/boutonEnregistrer"
+                style="@style/Bouton"
+                android:text="@string/enregistrer" />
+
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>

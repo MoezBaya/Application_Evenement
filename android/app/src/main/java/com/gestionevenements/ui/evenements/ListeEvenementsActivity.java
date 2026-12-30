@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.gestionevenements.R;
 import com.gestionevenements.model.Categorie;
 import com.gestionevenements.model.Evenement;
+import com.gestionevenements.model.Ville;
 import com.gestionevenements.ui.BaseActivity;
 import com.gestionevenements.ui.CategorieAdapter;
 import com.gestionevenements.ui.categories.CategoriesActivity;
@@ -32,7 +33,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.TreeSet;
 
-/** Écran principal avec cinq onglets : accueil, recherche, favoris, billets et profil. */
 public class ListeEvenementsActivity extends BaseActivity {
 
     private EvenementViewModel viewModel;
@@ -42,7 +42,6 @@ public class ListeEvenementsActivity extends BaseActivity {
     private EvenementAdapter top, tous, resultats, favoris, billets;
     private CategorieAdapter categoriesAccueil, categoriesRecherche;
 
-    // Filtres de l'onglet recherche
     private Categorie categorie;
     private LocalDate date;
     private boolean triPopularite;
@@ -97,16 +96,30 @@ public class ListeEvenementsActivity extends BaseActivity {
         viewModel.chargerMesInscriptions();
     }
 
+    // ListeEvenementsActivity.java : badel lier(), na7i apresFavori()
     private EvenementAdapter lier(int vue, int disposition) {
-        boolean estBillets = vue == R.id.listeBillets;
         EvenementAdapter adapter = new EvenementAdapter(disposition, this::ouvrirDetail,
-                estBillets ? e -> viewModel.annulerInscription(e.id, () -> {
-                    viewModel.chargerMesInscriptions();
-                    viewModel.chargerEvenements();
-                }) : null,
-                this::apresFavori);
+                this::basculerInscription,
+                e -> viewModel.basculerFavori(e.id, e.favori, this::recharger));
         ((RecyclerView) findViewById(vue)).setAdapter(adapter);
         return adapter;
+    }
+
+    private void basculerInscription(Evenement e) {
+        if (e.inscrit) {
+            viewModel.annulerInscription(e.id, this::recharger);
+        } else {
+            viewModel.sinscrire(e.id, this::recharger);
+        }
+    }
+
+    private void recharger() {
+        viewModel.chargerEvenements();
+        viewModel.chargerMesInscriptions();
+    }
+
+    private void choisirVille() {
+        startActivity(new Intent(this, VillesActivity.class));
     }
 
     private void configurerListes() {
@@ -124,13 +137,7 @@ public class ListeEvenementsActivity extends BaseActivity {
         ((RecyclerView) findViewById(R.id.grilleCategories)).setAdapter(categoriesRecherche);
     }
 
-    private void apresFavori() {
-        rafraichir();
-        List<Evenement> liste = viewModel.getInscriptions().getValue();
-        if (liste != null) {
-            billets.afficher(liste);
-        }
-    }
+
 
     private void afficherOnglet(int id) {
         afficherSi(R.id.ongletAccueil, id == R.id.onglet_accueil);
@@ -192,36 +199,33 @@ public class ListeEvenementsActivity extends BaseActivity {
         rafraichir();
     }
 
-    private void choisirVille() {
-        TreeSet<String> villes = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
-        for (Evenement e : evenements()) {
-            villes.add(Preferences.villeDe(e.lieu));
-        }
-        startActivity(new Intent(this, VillesActivity.class)
-                .putStringArrayListExtra(VillesActivity.EXTRA_VILLES, new ArrayList<>(villes)));
-    }
-
     private List<Evenement> evenements() {
         List<Evenement> liste = viewModel.getEvenements().getValue();
         return liste != null ? liste : new ArrayList<>();
     }
 
     // Recalcule l'accueil, la recherche et les favoris
+
+    // fi rafraichir() : mel "String ville" 7atta "tous.afficher" (exclu)
+
     private void rafraichir() {
         String ville = preferences.getVille();
-        ((TextView) findViewById(R.id.boutonVille)).setText(getString(R.string.format_ville,
-                ville.isEmpty() ? getString(R.string.toutes_les_villes) : ville));
 
+        String choix = preferences.getVille();
+        ((TextView) findViewById(R.id.boutonVille)).setText(getString(R.string.format_ville,
+                choix.isEmpty() ? getString(R.string.toutes_les_villes)
+                        : Ville.valueOf(choix).libelle));
         List<Evenement> dansLaVille = new ArrayList<>();
         List<Evenement> mesFavoris = new ArrayList<>();
         for (Evenement e : evenements()) {
-            if (ville.isEmpty() || ville.equalsIgnoreCase(Preferences.villeDe(e.lieu))) {
+            if (choix.isEmpty() || (e.ville != null && choix.equals(e.ville.name()))) {
                 dansLaVille.add(e);
             }
-            if (preferences.estFavori(e.id)) {
+            if (e.favori) {
                 mesFavoris.add(e);
             }
         }
+
         tous.afficher(dansLaVille);
         afficherSi(R.id.texteVide, dansLaVille.isEmpty());
         favoris.afficher(mesFavoris);
@@ -263,7 +267,7 @@ public class ListeEvenementsActivity extends BaseActivity {
         }
         resultats.afficher(filtreActif ? liste : new ArrayList<>());
         ((TextView) findViewById(R.id.texteFiltre)).setText(
-                categorie != null ? categorie.nom : getString(R.string.resultats));
+                categorie != null ? categorie.type.toString() : getString(R.string.resultats));
         afficherSi(R.id.blocCategories, !filtreActif);
         afficherSi(R.id.blocResultats, filtreActif);
         afficherSi(R.id.texteResultatsVide, filtreActif && liste.isEmpty());

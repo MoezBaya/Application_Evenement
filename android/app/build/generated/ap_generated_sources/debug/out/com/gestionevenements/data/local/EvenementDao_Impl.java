@@ -29,7 +29,7 @@ public final class EvenementDao_Impl extends EvenementDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR ABORT INTO `evenements` (`id`,`titre`,`lieu`,`dateDebut`,`imageUrl`,`dateFin`,`capacite`,`placesRestantes`,`categorieId`,`categorieNom`) VALUES (?,?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR ABORT INTO `evenements` (`id`,`titre`,`lieu`,`dateDebut`,`imageUrl`,`dateFin`,`capacite`,`placesRestantes`,`categorieId`,`categorieNom`,`ville`,`inscrit`,`favori`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -68,6 +68,15 @@ public final class EvenementDao_Impl extends EvenementDao {
         } else {
           statement.bindText(10, entity.categorieNom);
         }
+        if (entity.ville == null) {
+          statement.bindNull(11);
+        } else {
+          statement.bindText(11, entity.ville);
+        }
+        final int _tmp = entity.inscrit ? 1 : 0;
+        statement.bindLong(12, _tmp);
+        final int _tmp_1 = entity.favori ? 1 : 0;
+        statement.bindLong(13, _tmp_1);
       }
     };
   }
@@ -104,6 +113,9 @@ public final class EvenementDao_Impl extends EvenementDao {
         final int _columnIndexOfPlacesRestantes = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "placesRestantes");
         final int _columnIndexOfCategorieId = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "categorieId");
         final int _columnIndexOfCategorieNom = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "categorieNom");
+        final int _columnIndexOfVille = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "ville");
+        final int _columnIndexOfInscrit = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "inscrit");
+        final int _columnIndexOfFavori = SQLiteStatementUtil.getColumnIndexOrThrow(_stmt, "favori");
         final List<EvenementEntity> _result = new ArrayList<EvenementEntity>();
         while (_stmt.step()) {
           final EvenementEntity _item;
@@ -142,6 +154,17 @@ public final class EvenementDao_Impl extends EvenementDao {
           } else {
             _item.categorieNom = _stmt.getText(_columnIndexOfCategorieNom);
           }
+          if (_stmt.isNull(_columnIndexOfVille)) {
+            _item.ville = null;
+          } else {
+            _item.ville = _stmt.getText(_columnIndexOfVille);
+          }
+          final int _tmp;
+          _tmp = (int) (_stmt.getLong(_columnIndexOfInscrit));
+          _item.inscrit = _tmp != 0;
+          final int _tmp_1;
+          _tmp_1 = (int) (_stmt.getLong(_columnIndexOfFavori));
+          _item.favori = _tmp_1 != 0;
           _result.add(_item);
         }
         return _result;

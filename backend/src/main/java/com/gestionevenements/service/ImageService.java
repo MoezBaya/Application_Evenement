@@ -13,7 +13,6 @@ import java.nio.file.Path;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
-/** Enregistre les images sur le disque du serveur. */
 @Service
 public class ImageService {
 

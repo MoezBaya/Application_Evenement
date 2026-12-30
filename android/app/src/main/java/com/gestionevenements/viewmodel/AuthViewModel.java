@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData;
 import com.gestionevenements.data.remote.dto.InscriptionRequete;
 import com.gestionevenements.data.repository.AuthRepository;
 import com.gestionevenements.data.repository.Rappel;
+import com.gestionevenements.model.Role;
 
 public class AuthViewModel extends BaseViewModel {
 
@@ -18,6 +19,11 @@ public class AuthViewModel extends BaseViewModel {
         repository = new AuthRepository(application);
     }
 
+    public void inscrire(String nom, String email, String motDePasse, Role role, String codeAdmin) {
+        debut();
+        repository.inscrire(new InscriptionRequete(nom, email, motDePasse, role, codeAdmin), rappel());
+    }
+
     public LiveData<Boolean> getSucces() {
         return succes;
     }
@@ -27,9 +33,9 @@ public class AuthViewModel extends BaseViewModel {
         repository.connecter(email, motDePasse, rappel());
     }
 
-    public void inscrire(String nom, String email, String motDePasse) {
+    public void inscrire(String nom, String email, String motDePasse , String codeAdmin , Role role) {
         debut();
-        repository.inscrire(new InscriptionRequete(nom, email, motDePasse), rappel());
+        repository.inscrire(new InscriptionRequete(nom, email, motDePasse, role, codeAdmin), rappel());
     }
 
     private Rappel<Void> rappel() {

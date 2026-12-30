@@ -23,6 +23,8 @@ public class EvenementService {
     private final CategorieRepository categorieRepository;
     private final UtilisateurRepository utilisateurRepository;
     private final InscriptionRepository inscriptionRepository;
+    private final FavoriRepository favoriRepository;
+
 
     @Transactional(readOnly = true)
     public List<EvenementReponse> lister(Long categorieId, LocalDate date, String email) {
@@ -65,6 +67,7 @@ public class EvenementService {
         verifierDroits(evenement, trouverUtilisateur(email));
         inscriptionRepository.deleteByEvenementId(id);
         evenementRepository.delete(evenement);
+        favoriRepository.deleteByEvenementId(id);
     }
 
     public void verifierDroits(Evenement evenement, Utilisateur utilisateur) {
@@ -82,12 +85,14 @@ public class EvenementService {
                 .orElseThrow(() -> new RessourceNonTrouveeException("Catégorie introuvable"));
         evenement.setTitre(requete.titre().trim());
         evenement.setDescription(requete.description().trim());
-        evenement.setLieu(requete.lieu().trim());
+        evenement.setVille(requete.ville());
         evenement.setDateDebut(requete.dateDebut());
         evenement.setDateFin(requete.dateFin());
         evenement.setCapacite(requete.capacite());
         evenement.setCategorie(categorie);
+        evenement.setVille(requete.ville());
         remplacerImage(evenement, requete.imageUrl());
+
     }
 
     private void remplacerImage(Evenement evenement, String url) {
@@ -107,17 +112,19 @@ public class EvenementService {
                 e.getId(),
                 e.getTitre(),
                 e.getDescription(),
-                e.getLieu(),
+                e.getVille().name(),
                 e.getDateDebut(),
                 e.getDateFin(),
                 e.getCapacite(),
                 e.getCapacite() - compterInscrits(e.getId()),
                 e.getCategorie().getId(),
-                e.getCategorie().getNom(),
+                e.getCategorie().getType().name(),
                 e.getOrganisateur().getId(),
                 e.getOrganisateur().getNomComplet(),
                 imageUrl,
-                inscrit);
+                inscrit,
+                e.getVille(),
+                favoriRepository.existsByUtilisateurIdAndEvenementId(utilisateur.getId(), e.getId()));
     }
 
     private long compterInscrits(Long evenementId) {

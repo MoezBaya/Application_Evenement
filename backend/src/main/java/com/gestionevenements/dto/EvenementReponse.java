@@ -1,5 +1,7 @@
 package com.gestionevenements.dto;
 
+import com.gestionevenements.entity.Ville;
+
 import java.time.LocalDateTime;
 
 public record EvenementReponse(
@@ -16,4 +18,6 @@ public record EvenementReponse(
         Long organisateurId,
         String organisateurNom,
         String imageUrl,
-        boolean inscrit) { }
+        boolean inscrit,
+        Ville ville ,
+        boolean favori) { }

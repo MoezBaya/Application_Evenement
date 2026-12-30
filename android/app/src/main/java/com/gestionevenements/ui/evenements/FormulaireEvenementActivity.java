@@ -1,23 +1,27 @@
 package com.gestionevenements.ui.evenements;
 
-import com.gestionevenements.ui.SelecteurImage;
-import com.gestionevenements.util.Images;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
+
 import androidx.lifecycle.ViewModelProvider;
+
 import com.gestionevenements.R;
 import com.gestionevenements.data.remote.dto.EvenementRequete;
 import com.gestionevenements.model.Categorie;
 import com.gestionevenements.model.Evenement;
+import com.gestionevenements.model.Ville;
 import com.gestionevenements.ui.BaseActivity;
+import com.gestionevenements.ui.SelecteurImage;
 import com.gestionevenements.util.Constantes;
 import com.gestionevenements.util.FormatDate;
+import com.gestionevenements.util.Images;
 import com.gestionevenements.viewmodel.EvenementViewModel;
 import com.google.android.material.appbar.MaterialToolbar;
+
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -25,10 +29,10 @@ public class FormulaireEvenementActivity extends BaseActivity {
 
     private EvenementViewModel viewModel;
     private long evenementId;
-    private EditText champTitre, champDescription, champLieu, champCapacite;
+    private EditText champTitre, champDescription, champCapacite;
+    private Spinner listeTypes, listeVille;
     private String imageUrl;
     private SelecteurImage selecteur;
-    private Spinner listeCategories;
     private LocalDateTime dateDebut, dateFin;
     private long categorieChoisie;
     private boolean dejaRempli;
@@ -51,6 +55,7 @@ public class FormulaireEvenementActivity extends BaseActivity {
         selecteur = new SelecteurImage(this, viewModel::envoyerImage);
         findViewById(R.id.boutonChoisirImage).setOnClickListener(v -> selecteur.ouvrir());
         afficherImage();
+
         viewModel.getCategories().observe(this, this::afficherCategories);
         viewModel.getEvenement().observe(this, this::remplir);
         viewModel.getTermine().observe(this, termine -> {
@@ -73,15 +78,20 @@ public class FormulaireEvenementActivity extends BaseActivity {
         }
         champTitre = findViewById(R.id.champTitre);
         champDescription = findViewById(R.id.champDescription);
-        champLieu = findViewById(R.id.champLieu);
         champCapacite = findViewById(R.id.champCapacite);
-        listeCategories = findViewById(R.id.listeCategories);
+        listeTypes = findViewById(R.id.listeTypes);
+
+
+        listeVille = findViewById(R.id.listeWilayas);
+        listeVille.setAdapter(new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_dropdown_item, Ville.values()));
 
         findViewById(R.id.boutonDateDebut).setOnClickListener(v ->
                 SelecteurDateHeure.choisir(this, dateDebut, date -> {
                     dateDebut = date;
                     afficherDates();
                 }));
+
         findViewById(R.id.boutonDateFin).setOnClickListener(v ->
                 SelecteurDateHeure.choisir(this, dateFin, date -> {
                     dateFin = date;
@@ -90,7 +100,6 @@ public class FormulaireEvenementActivity extends BaseActivity {
         findViewById(R.id.boutonEnregistrer).setOnClickListener(v -> enregistrer());
     }
 
-    // Les champs texte sont conservés par Android, pas les variables
     @Override
     protected void onSaveInstanceState(Bundle etat) {
         super.onSaveInstanceState(etat);
@@ -98,7 +107,7 @@ public class FormulaireEvenementActivity extends BaseActivity {
         etat.putSerializable("dateFin", dateFin);
         etat.putBoolean("dejaRempli", dejaRempli);
         etat.putString("imageUrl", imageUrl);
-        Categorie categorie = (Categorie) listeCategories.getSelectedItem();
+        Categorie categorie = (Categorie) listeTypes.getSelectedItem();
         etat.putLong("categorie", categorie != null ? categorie.id : categorieChoisie);
     }
 
@@ -127,21 +136,25 @@ public class FormulaireEvenementActivity extends BaseActivity {
     }
 
     private void afficherCategories(List<Categorie> categories) {
-        listeCategories.setAdapter(new ArrayAdapter<>(this,
+        if (categories == null || categories.isEmpty()) {
+            Toast.makeText(this, "❌ 0 catégorie reçue", Toast.LENGTH_LONG).show();
+            return;
+        }
+        listeTypes.setAdapter(new ArrayAdapter<>(this,
                 android.R.layout.simple_spinner_dropdown_item, categories));
         selectionnerCategorie();
     }
 
     private void selectionnerCategorie() {
-        for (int i = 0; i < listeCategories.getCount(); i++) {
-            Categorie categorie = (Categorie) listeCategories.getItemAtPosition(i);
+        for (int i = 0; i < listeTypes.getCount(); i++) {
+            Categorie categorie = (Categorie) listeTypes.getItemAtPosition(i);
             if (categorie.id == categorieChoisie) {
-                listeCategories.setSelection(i);
+                listeTypes.setSelection(i);
+                return;
             }
         }
     }
 
-    // Mode modification : pré-remplit le formulaire une seule fois
     private void remplir(Evenement e) {
         if (dejaRempli) {
             return;
@@ -149,8 +162,10 @@ public class FormulaireEvenementActivity extends BaseActivity {
         dejaRempli = true;
         champTitre.setText(e.titre);
         champDescription.setText(e.description);
-        champLieu.setText(e.lieu);
         champCapacite.setText(String.valueOf(e.capacite));
+        if (e.ville != null) {
+            listeVille.setSelection(e.ville.ordinal());
+        }
         imageUrl = e.imageUrl;
         afficherImage();
         dateDebut = LocalDateTime.parse(e.dateDebut);
@@ -161,25 +176,24 @@ public class FormulaireEvenementActivity extends BaseActivity {
     }
 
     private void enregistrer() {
-        // En modification, ne rien envoyer tant que l'événement n'est pas chargé
         if ((evenementId != 0 && !dejaRempli) || !formulaireValide()) {
             return;
         }
         EvenementRequete requete = new EvenementRequete();
         requete.titre = texte(champTitre);
         requete.description = texte(champDescription);
-        requete.lieu = texte(champLieu);
         requete.dateDebut = dateDebut.toString();
         requete.dateFin = dateFin.toString();
         requete.capacite = Integer.parseInt(texte(champCapacite));
-        requete.categorieId = ((Categorie) listeCategories.getSelectedItem()).id;
+        requete.categorieId = ((Categorie) listeTypes.getSelectedItem()).id;
         requete.imageUrl = imageUrl;
+        requete.ville = (Ville) listeVille.getSelectedItem();
         viewModel.enregistrer(evenementId, requete);
     }
 
     private boolean formulaireValide() {
         if (!(estRempli(champTitre) & estRempli(champDescription)
-                & estRempli(champLieu) & estRempli(champCapacite))) {
+                & estRempli(champCapacite))) {
             return false;
         }
         if (texte(champCapacite).matches("0+")) {
@@ -190,7 +204,7 @@ public class FormulaireEvenementActivity extends BaseActivity {
             Toast.makeText(this, R.string.dates_invalides, Toast.LENGTH_LONG).show();
             return false;
         }
-        if (listeCategories.getSelectedItem() == null) {
+        if (listeTypes.getSelectedItem() == null) {
             Toast.makeText(this, R.string.categorie_manquante, Toast.LENGTH_LONG).show();
             return false;
         }

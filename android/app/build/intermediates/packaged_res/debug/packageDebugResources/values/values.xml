@@ -24,9 +24,10 @@
     <string name="categorie_supprimee">Catégorie supprimée</string>
     <string name="categories">Catégories</string>
     <string name="champ_obligatoire">Ce champ est obligatoire</string>
-    <string name="chercher_ville">Rechercher une ville</string>
+    <string name="chercher_ville">Rechercher une wilaya</string>
     <string name="choisir_image">Choisir une image du téléphone</string>
-    <string name="choisir_ville">Choisir la ville</string>
+    <string name="choisir_ville">Choisir la wilaya</string>
+    <string name="code_admin">Code administrateur</string>
     <string name="complet">COMPLET</string>
     <string name="compte_cree">Compte créé, vous pouvez vous connecter</string>
     <string name="confirmation">Confirmer le mot de passe</string>
@@ -84,6 +85,7 @@
     <string name="rechercher">Rechercher (titre ou lieu)</string>
     <string name="resultats">Résultats</string>
     <string name="retour">Retour</string>
+    <string name="role">Je suis</string>
     <string name="se_connecter">Se connecter</string>
     <string name="session_expiree">Session expirée, reconnectez-vous</string>
     <string name="sinscrire">S\'inscrire</string>
@@ -92,9 +94,11 @@
     <string name="titre">Titre</string>
     <string name="top_5">Top 5</string>
     <string name="tous_les_evenements">Tous les événements</string>
-    <string name="toutes_les_villes">Toutes les villes</string>
+    <string name="toutes_les_villes">Toute la Tunisie</string>
     <string name="tri_date">Tri : date</string>
     <string name="tri_popularite">Tri : popularité</string>
+    <string name="type_categorie">Type</string>
+    <string name="ville">Ville</string>
     <string name="voir_participants">Voir les participants</string>
     <string name="voir_tout">Voir tout</string>
     <style name="Arrondi" parent="">

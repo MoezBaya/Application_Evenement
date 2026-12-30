@@ -45,16 +45,11 @@
                     android:minLines="3" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Champ"
-                android:hint="@string/lieu">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/champLieu"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textCapSentences"
-                    android:maxLength="200" />
-            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <!-- activity_formulaire_evenement.xml : 9bal boutonDateDebut -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ville" />
+            <Spinner android:id="@+id/listeWilayas" android:layout_width="match_parent" android:layout_height="48dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/boutonDateDebut"
@@ -87,7 +82,7 @@
                 android:text="@string/categorie" />
 
             <Spinner
-                android:id="@+id/listeCategories"
+                android:id="@+id/listeTypes"
                 android:layout_width="match_parent"
                 android:layout_height="48dp" />
 

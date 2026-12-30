@@ -3,6 +3,7 @@ package com.gestionevenements.ui.evenements;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -16,6 +17,7 @@ import com.gestionevenements.util.FormatDate;
 import com.gestionevenements.util.Images;
 import com.gestionevenements.util.Preferences;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
@@ -26,15 +28,17 @@ public class EvenementAdapter extends RecyclerView.Adapter<EvenementAdapter.Vue>
     private final List<Evenement> evenements = new ArrayList<>();
     private final int disposition;
     private final Consumer<Evenement> auClic;
-    private final Consumer<Evenement> auClicAnnuler;
-    private final Runnable apresFavori;
+
+    private final Consumer<Evenement> auClicInscription;
+    private final Consumer<Evenement> auClicFavori;
 
     public EvenementAdapter(int disposition, Consumer<Evenement> auClic,
-                            Consumer<Evenement> auClicAnnuler, Runnable apresFavori) {
+                            Consumer<Evenement> auClicInscription,
+                            Consumer<Evenement> auClicFavori) {
         this.disposition = disposition;
         this.auClic = auClic;
-        this.auClicAnnuler = auClicAnnuler;
-        this.apresFavori = apresFavori;
+        this.auClicInscription = auClicInscription;
+        this.auClicFavori = auClicFavori;
     }
 
     public void afficher(List<Evenement> liste) {
@@ -52,29 +56,32 @@ public class EvenementAdapter extends RecyclerView.Adapter<EvenementAdapter.Vue>
 
     @Override
     public void onBindViewHolder(@NonNull Vue vue, int position) {
-        Evenement evenement = evenements.get(position);
-        Preferences preferences = new Preferences(vue.itemView.getContext());
-        vue.titre.setText(evenement.titre);
-        Images.charger(vue.image, evenement.imageUrl);
-        vue.itemView.setOnClickListener(v -> auClic.accept(evenement));
-        vue.favori.setImageResource(preferences.estFavori(evenement.id)
-                ? R.drawable.ic_coeur_plein : R.drawable.ic_coeur);
-        vue.favori.setOnClickListener(v -> {
-            preferences.basculerFavori(evenement.id);
-            apresFavori.run();
-        });
+        Evenement e = evenements.get(position);
+        vue.titre.setText(e.titre);
+        Images.charger(vue.image, e.imageUrl);
+        vue.itemView.setOnClickListener(v -> auClic.accept(e));
+        vue.favori.setImageResource(e.favori ? R.drawable.ic_coeur_plein : R.drawable.ic_coeur);
+        vue.favori.setOnClickListener(v -> auClicFavori.accept(e));
         if (vue.rang != null) {
             vue.rang.setText(String.valueOf(position + 1));
         }
         if (vue.lieu != null) {
-            vue.lieu.setText(evenement.lieu);
-            vue.date.setText(FormatDate.lisible(evenement.dateDebut));
-            afficherBadge(vue.badge, evenement);
-            vue.annuler.setVisibility(auClicAnnuler == null ? View.GONE : View.VISIBLE);
-            if (auClicAnnuler != null) {
-                vue.annuler.setOnClickListener(v -> auClicAnnuler.accept(evenement));
-            }
+            vue.lieu.setText(e.ville == null ? e.lieu : e.lieu + " · " + e.ville.libelle);
+            vue.date.setText(FormatDate.lisible(e.dateDebut));
+            afficherBadge(vue.badge, e);
+            afficherInscription(vue, e);
         }
+    }
+
+    private void afficherInscription(Vue vue, Evenement e) {
+        vue.places.setText(vue.itemView.getContext().getString(
+                R.string.format_places, e.placesRestantes, e.capacite));
+        boolean commence = e.dateDebut.compareTo(LocalDateTime.now().toString()) <= 0;
+        boolean complet = e.placesRestantes <= 0;
+        vue.inscription.setText(e.inscrit ? R.string.annuler_inscription
+                : complet ? R.string.complet : R.string.sinscrire);
+        vue.inscription.setEnabled(e.inscrit || (!complet && !commence));
+        vue.inscription.setOnClickListener(v -> auClicInscription.accept(e));
     }
 
     private void afficherBadge(TextView badge, Evenement e) {
@@ -97,7 +104,9 @@ public class EvenementAdapter extends RecyclerView.Adapter<EvenementAdapter.Vue>
         final TextView badge;
         final TextView rang;
         final ImageButton favori;
-        final View annuler;
+        final TextView places;
+        final Button inscription;
+
 
         Vue(View vue) {
             super(vue);
@@ -108,7 +117,8 @@ public class EvenementAdapter extends RecyclerView.Adapter<EvenementAdapter.Vue>
             badge = vue.findViewById(R.id.texteBadge);
             rang = vue.findViewById(R.id.texteRang);
             favori = vue.findViewById(R.id.boutonFavori);
-            annuler = vue.findViewById(R.id.boutonAnnuler);
+            places = vue.findViewById(R.id.textePlaces);
+            inscription = vue.findViewById(R.id.boutonInscription);
         }
     }
 }
