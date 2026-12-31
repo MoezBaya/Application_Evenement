@@ -2,7 +2,7 @@
 <!-- Tous les textes de l'application -->
 <resources>
 
-    <string name="nom_application">Gestion d\'événements</string>
+    <string name="nom_application">Jawna Haffeli</string>
     <string name="email">Email</string>
     <string name="mot_de_passe">Mot de passe</string>
     <string name="confirmation">Confirmer le mot de passe</string>
@@ -57,7 +57,7 @@
     <string name="format_places">Places restantes : %1$d / %2$d</string>
     <string name="format_organisateur">Organisé par %1$s</string>
     <string name="format_participant">%1$s\n%2$s\nStatut : %3$s</string>
-    <string name="nom_marque">sortir</string>
+    <string name="nom_marque">Jawna Haffeli</string>
     <string name="slogan">Découvrez les meilleures sorties de votre ville</string>
     <string name="affiche_concerts">Concerts</string>
     <string name="affiche_ateliers">Ateliers</string>
