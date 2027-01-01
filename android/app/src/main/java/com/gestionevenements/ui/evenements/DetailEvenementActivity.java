@@ -6,7 +6,6 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
-import android.widget.RatingBar;
 import android.widget.TextView;
 
 import androidx.lifecycle.ViewModelProvider;
@@ -20,6 +19,7 @@ import com.gestionevenements.model.Seance;
 import com.gestionevenements.model.Tarif;
 import com.gestionevenements.ui.Annulation;
 import com.gestionevenements.ui.BaseActivity;
+import com.gestionevenements.ui.Etoiles;
 import com.gestionevenements.util.Constantes;
 import com.gestionevenements.util.FormatDate;
 import com.gestionevenements.util.Images;
@@ -161,6 +161,9 @@ public class DetailEvenementActivity extends BaseActivity {
             return;
         }
         Reservation r = maReservation();
+        MaterialButton boutonAvis = findViewById(R.id.boutonAvis);
+        boutonAvis.setEnabled(e.inscrit);
+        boutonAvis.setText(e.inscrit ? R.string.donner_avis : R.string.avis_apres_reservation);
         boolean complet = true;
         String maintenant = java.time.LocalDateTime.now().toString();
         for (Seance s : e.seances) {
@@ -179,13 +182,24 @@ public class DetailEvenementActivity extends BaseActivity {
     }
 
     private void afficherAvis(List<Avis> liste) {
+        double somme = 0;
+        for (Avis a : liste) {
+            somme += a.note;
+        }
+        double moyenne = liste.isEmpty() ? 0 : somme / liste.size();
+        ((TextView) findViewById(R.id.texteMoyenne)).setText(liste.isEmpty()
+                ? Etoiles.texte(0) + "  Aucun avis"
+                : String.format(Locale.FRANCE, "%s  %.1f / 5  (%d avis)",
+                        Etoiles.texte(moyenne), moyenne, liste.size()));
+
         LinearLayout bloc = findViewById(R.id.listeAvis);
         bloc.removeAllViews();
         SessionManager session = new SessionManager(this);
         for (Avis a : liste) {
             TextView ligne = new TextView(this);
             ligne.setPadding(0, 16, 0, 16);
-            ligne.setText("★★★★★".substring(0, a.note) + "  " + a.auteur + "\n" + a.commentaire);
+            ligne.setText(a.auteur + "   " + Etoiles.texte(a.note)
+                    + (a.commentaire == null || a.commentaire.isEmpty() ? "" : "\n" + a.commentaire));
             if (session.estAdmin() || session.getUtilisateurId() == a.utilisateurId) {
                 ligne.setOnLongClickListener(v -> {
                     new MaterialAlertDialogBuilder(this)
@@ -203,15 +217,26 @@ public class DetailEvenementActivity extends BaseActivity {
 
     private void saisirAvis() {
         View vue = getLayoutInflater().inflate(R.layout.dialogue_avis, null);
-        RatingBar etoiles = vue.findViewById(R.id.etoiles);
         EditText commentaire = vue.findViewById(R.id.champCommentaire);
+        int[] note = {5};
+        // Reprendre mon avis précédent s'il existe
+        long moi = new SessionManager(this).getUtilisateurId();
+        List<Avis> liste = viewModel.getAvis().getValue();
+        if (liste != null) {
+            for (Avis a : liste) {
+                if (a.utilisateurId == moi) {
+                    note[0] = a.note;
+                    commentaire.setText(a.commentaire);
+                }
+            }
+        }
+        Etoiles.choisir(vue.findViewById(R.id.etoiles), note[0], choix -> note[0] = choix);
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.donner_avis)
                 .setView(vue)
                 .setPositiveButton(R.string.enregistrer, (d, i) -> viewModel.donnerAvis(
                         evenementId,
-                        new AvisRequete(Math.max(1, Math.round(etoiles.getRating())),
-                                texte(commentaire)),
+                        new AvisRequete(note[0], texte(commentaire)),
                         this::recharger))
                 .setNegativeButton(R.string.annuler, null)
                 .show();

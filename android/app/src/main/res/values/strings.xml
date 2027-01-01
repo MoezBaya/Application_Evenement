@@ -118,6 +118,8 @@
     <string name="vider_photos">Retirer les photos</string>
     <string name="tarifs_aide">Billets : une ligne par catégorie (Adulte = 35)</string>
     <string name="tarifs_invalides">Écrivez chaque ligne comme : Adulte = 35</string>
-    <string name="max_commande">Maximum de billets par réservation (facultatif)</string>
-    <string name="remise">Remise en % (facultatif)</string>
+    <string name="max_commande">Maximum de billets par réservation</string>
+    <string name="remise">Remise en %</string>
+    <string name="avis_apres_reservation">Réservez pour donner un avis</string>
+    <string name="billets_et_prix">Billets et prix (rien de coché = gratuit)</string>
 </resources>

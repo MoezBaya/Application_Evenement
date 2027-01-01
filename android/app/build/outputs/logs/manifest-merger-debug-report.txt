@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:3:1-33:12
-INJECTED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:3:1-33:12
-INJECTED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:3:1-33:12
-INJECTED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:3:1-33:12
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:3:1-38:12
+INJECTED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:3:1-38:12
+INJECTED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:3:1-38:12
+INJECTED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:3:1-38:12
 MERGED from [com.google.android.material:material:1.14.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\e9b5016b1fc83f8fbeceeddd2c560171\transformed\material-1.14.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.appcompat:appcompat-resources:1.8.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\bf91fbf1bbfffb278dad5ad2e397ece4\transformed\appcompat-resources-1.8.0\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.2.1] C:\Users\DELL\.gradle\caches\9.6.0\transforms\63fdb6c0cce19467cfc0d6d56a6b0abe\transformed\constraintlayout-2.2.1\AndroidManifest.xml:2:1-9:12
@@ -72,8 +72,8 @@ ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\Andro
 	android:name
 		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:5:22-64
 application
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:7:5-32:19
-INJECTED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:7:5-32:19
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:7:5-37:19
+INJECTED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:7:5-37:19
 MERGED from [com.google.android.material:material:1.14.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\e9b5016b1fc83f8fbeceeddd2c560171\transformed\material-1.14.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.14.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\e9b5016b1fc83f8fbeceeddd2c560171\transformed\material-1.14.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.2.1] C:\Users\DELL\.gradle\caches\9.6.0\transforms\63fdb6c0cce19467cfc0d6d56a6b0abe\transformed\constraintlayout-2.2.1\AndroidManifest.xml:7:5-20
@@ -97,65 +97,77 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\DE
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.18.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\947fac631cab9dbe131e895e04a563d2\transformed\core-1.18.0\AndroidManifest.xml:28:18-86
 	android:label
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:10:9-48
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:11:9-48
+	android:roundIcon
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:10:9-54
 	android:icon
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:9:9-46
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:9:9-43
 	android:allowBackup
 		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:8:9-36
 	android:theme
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:12:9-55
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:13:9-55
 	android:networkSecurityConfig
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:11:9-69
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:12:9-69
 activity#com.gestionevenements.ui.auth.LoginActivity
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:14:9-21:20
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:15:9-22:20
 	android:exported
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:16:13-36
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:17:13-36
 	android:name
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:15:13-50
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:16:13-50
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:17:13-20:29
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:18:13-21:29
 action#android.intent.action.MAIN
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:18:17-69
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:19:17-69
 	android:name
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:18:25-66
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:19:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:19:17-77
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:20:17-77
 	android:name
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:19:27-74
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:20:27-74
 activity#com.gestionevenements.ui.auth.RegisterActivity
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:22:9-62
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:23:9-62
 	android:name
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:22:19-59
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:23:19-59
 activity#com.gestionevenements.ui.evenements.ListeEvenementsActivity
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:23:9-75
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:24:9-75
 	android:name
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:23:19-72
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:24:19-72
 activity#com.gestionevenements.ui.evenements.DetailEvenementActivity
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:24:9-26:68
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:25:9-27:68
 	android:theme
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:26:13-65
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:27:13-65
 	android:name
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:25:13-66
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:26:13-66
 activity#com.gestionevenements.ui.evenements.FormulaireEvenementActivity
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:27:9-79
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:28:9-79
 	android:name
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:27:19-76
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:28:19-76
 activity#com.gestionevenements.ui.evenements.ParticipantsActivity
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:28:9-72
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:29:9-72
 	android:name
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:28:19-69
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:29:19-69
 activity#com.gestionevenements.ui.categories.CategoriesActivity
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:29:9-70
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:30:9-70
 	android:name
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:29:19-67
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:30:19-67
 activity#com.gestionevenements.ui.categories.FormulaireCategorieActivity
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:30:9-79
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:31:9-79
 	android:name
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:30:19-76
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:31:19-76
 activity#com.gestionevenements.ui.evenements.VillesActivity
-ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:31:9-66
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:32:9-66
 	android:name
-		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:31:19-63
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:32:19-63
+activity#com.gestionevenements.ui.evenements.ReservationActivity
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:33:9-35:68
+	android:theme
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:35:13-65
+	android:name
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:34:13-62
+activity#com.gestionevenements.ui.ComptesActivity
+ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:36:9-56
+	android:name
+		ADDED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:36:19-53
 uses-sdk
 INJECTED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml

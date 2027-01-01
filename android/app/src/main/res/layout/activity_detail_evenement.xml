@@ -12,6 +12,7 @@
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteInfos" android:layout_marginTop="12dp" android:lineSpacingExtra="6dp" />
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteDescription" android:layout_marginVertical="16dp" android:lineSpacingExtra="4dp" />
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/avis" android:textSize="18sp" android:textStyle="bold" />
+<TextView android:id="@+id/texteMoyenne" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="24sp" android:textColor="#FFB400" android:paddingVertical="8dp" />
 <LinearLayout android:id="@+id/listeAvis" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
 <com.google.android.material.button.MaterialButton android:id="@+id/boutonAvis" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/donner_avis" />
 <com.google.android.material.button.MaterialButton android:id="@+id/boutonModifier" style="@style/Bouton" android:text="@string/modifier" android:visibility="gone" />

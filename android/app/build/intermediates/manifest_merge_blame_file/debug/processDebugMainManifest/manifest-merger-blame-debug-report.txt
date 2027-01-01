@@ -28,7 +28,7 @@
 18-->[androidx.core:core:1.18.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\947fac631cab9dbe131e895e04a563d2\transformed\core-1.18.0\AndroidManifest.xml:26:22-94
 19
 20    <application
-20-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:7:5-32:19
+20-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:7:5-37:19
 21        android:allowBackup="false"
 21-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:8:9-36
 22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
@@ -36,134 +36,145 @@
 23        android:debuggable="true"
 24        android:extractNativeLibs="false"
 24-->INJECTED
-25        android:icon="@drawable/ic_evenement"
-25-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:9:9-46
+25        android:icon="@mipmap/ic_launcher"
+25-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:9:9-43
 26        android:label="@string/nom_application"
-26-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:10:9-48
+26-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:11:9-48
 27        android:networkSecurityConfig="@xml/network_security_config"
-27-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:11:9-69
-28        android:testOnly="true"
-29        android:theme="@style/Theme.GestionEvenements" >
-29-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:12:9-55
-30        <activity
-30-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:14:9-21:20
-31            android:name="com.gestionevenements.ui.auth.LoginActivity"
-31-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:15:13-50
-32            android:exported="true" >
-32-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:16:13-36
-33            <intent-filter>
-33-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:17:13-20:29
-34                <action android:name="android.intent.action.MAIN" />
-34-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:18:17-69
-34-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:18:25-66
-35
-36                <category android:name="android.intent.category.LAUNCHER" />
-36-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:19:17-77
-36-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:19:27-74
-37            </intent-filter>
-38        </activity>
-39        <activity android:name="com.gestionevenements.ui.auth.RegisterActivity" />
-39-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:22:9-62
-39-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:22:19-59
-40        <activity android:name="com.gestionevenements.ui.evenements.ListeEvenementsActivity" />
-40-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:23:9-75
-40-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:23:19-72
-41        <activity
-41-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:24:9-26:68
-42            android:name="com.gestionevenements.ui.evenements.DetailEvenementActivity"
-42-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:25:13-66
-43            android:theme="@style/Theme.GestionEvenements.Clair" />
-43-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:26:13-65
-44        <activity android:name="com.gestionevenements.ui.evenements.FormulaireEvenementActivity" />
-44-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:27:9-79
-44-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:27:19-76
-45        <activity android:name="com.gestionevenements.ui.evenements.ParticipantsActivity" />
-45-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:28:9-72
-45-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:28:19-69
-46        <activity android:name="com.gestionevenements.ui.categories.CategoriesActivity" />
-46-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:29:9-70
-46-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:29:19-67
-47        <activity android:name="com.gestionevenements.ui.categories.FormulaireCategorieActivity" />
-47-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:30:9-79
-47-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:30:19-76
-48        <activity android:name="com.gestionevenements.ui.evenements.VillesActivity" />
-48-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:31:9-66
-48-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:31:19-63
-49
-50        <provider
-50-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
-51            android:name="androidx.startup.InitializationProvider"
-51-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
-52            android:authorities="com.gestionevenements.androidx-startup"
-52-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
-53            android:exported="false" >
-53-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
-54            <meta-data
-54-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-55                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-55-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
-56                android:value="androidx.startup" />
-56-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
-57            <meta-data
-57-->[androidx.lifecycle:lifecycle-process:2.11.1] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ba41dd243b25462fd62ac91f0465c851\transformed\lifecycle-process-2.11.1\AndroidManifest.xml:29:13-31:52
-58                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-58-->[androidx.lifecycle:lifecycle-process:2.11.1] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ba41dd243b25462fd62ac91f0465c851\transformed\lifecycle-process-2.11.1\AndroidManifest.xml:30:17-78
-59                android:value="androidx.startup" />
-59-->[androidx.lifecycle:lifecycle-process:2.11.1] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ba41dd243b25462fd62ac91f0465c851\transformed\lifecycle-process-2.11.1\AndroidManifest.xml:31:17-49
-60            <meta-data
-60-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
-61                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-61-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
-62                android:value="androidx.startup" />
-62-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
-63        </provider>
-64
-65        <service
-65-->[androidx.room:room-runtime-android:2.8.5] C:\Users\DELL\.gradle\caches\9.6.0\transforms\2f45be248f9706e808a693df0a0dc0bf\transformed\room-runtime\AndroidManifest.xml:24:9-28:63
-66            android:name="androidx.room.MultiInstanceInvalidationService"
-66-->[androidx.room:room-runtime-android:2.8.5] C:\Users\DELL\.gradle\caches\9.6.0\transforms\2f45be248f9706e808a693df0a0dc0bf\transformed\room-runtime\AndroidManifest.xml:25:13-74
-67            android:directBootAware="true"
-67-->[androidx.room:room-runtime-android:2.8.5] C:\Users\DELL\.gradle\caches\9.6.0\transforms\2f45be248f9706e808a693df0a0dc0bf\transformed\room-runtime\AndroidManifest.xml:26:13-43
-68            android:exported="false" />
-68-->[androidx.room:room-runtime-android:2.8.5] C:\Users\DELL\.gradle\caches\9.6.0\transforms\2f45be248f9706e808a693df0a0dc0bf\transformed\room-runtime\AndroidManifest.xml:27:13-37
+27-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:12:9-69
+28        android:roundIcon="@mipmap/ic_launcher_round"
+28-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:10:9-54
+29        android:testOnly="true"
+30        android:theme="@style/Theme.GestionEvenements" >
+30-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:13:9-55
+31        <activity
+31-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:15:9-22:20
+32            android:name="com.gestionevenements.ui.auth.LoginActivity"
+32-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:16:13-50
+33            android:exported="true" >
+33-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:17:13-36
+34            <intent-filter>
+34-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:18:13-21:29
+35                <action android:name="android.intent.action.MAIN" />
+35-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:19:17-69
+35-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:19:25-66
+36
+37                <category android:name="android.intent.category.LAUNCHER" />
+37-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:20:17-77
+37-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:20:27-74
+38            </intent-filter>
+39        </activity>
+40        <activity android:name="com.gestionevenements.ui.auth.RegisterActivity" />
+40-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:23:9-62
+40-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:23:19-59
+41        <activity android:name="com.gestionevenements.ui.evenements.ListeEvenementsActivity" />
+41-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:24:9-75
+41-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:24:19-72
+42        <activity
+42-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:25:9-27:68
+43            android:name="com.gestionevenements.ui.evenements.DetailEvenementActivity"
+43-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:26:13-66
+44            android:theme="@style/Theme.GestionEvenements.Clair" />
+44-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:27:13-65
+45        <activity android:name="com.gestionevenements.ui.evenements.FormulaireEvenementActivity" />
+45-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:28:9-79
+45-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:28:19-76
+46        <activity android:name="com.gestionevenements.ui.evenements.ParticipantsActivity" />
+46-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:29:9-72
+46-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:29:19-69
+47        <activity android:name="com.gestionevenements.ui.categories.CategoriesActivity" />
+47-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:30:9-70
+47-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:30:19-67
+48        <activity android:name="com.gestionevenements.ui.categories.FormulaireCategorieActivity" />
+48-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:31:9-79
+48-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:31:19-76
+49        <activity android:name="com.gestionevenements.ui.evenements.VillesActivity" />
+49-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:32:9-66
+49-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:32:19-63
+50        <activity
+50-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:33:9-35:68
+51            android:name="com.gestionevenements.ui.evenements.ReservationActivity"
+51-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:34:13-62
+52            android:theme="@style/Theme.GestionEvenements.Clair" />
+52-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:35:13-65
+53        <activity android:name="com.gestionevenements.ui.ComptesActivity" />
+53-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:36:9-56
+53-->C:\Users\DELL\Downloads\gestion-evenements\android\app\src\main\AndroidManifest.xml:36:19-53
+54
+55        <provider
+55-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+56            android:name="androidx.startup.InitializationProvider"
+56-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+57            android:authorities="com.gestionevenements.androidx-startup"
+57-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+58            android:exported="false" >
+58-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+59            <meta-data
+59-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+60                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+60-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+61                android:value="androidx.startup" />
+61-->[androidx.emoji2:emoji2:1.3.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\22042544d352a65a82d3568cd65a0300\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+62            <meta-data
+62-->[androidx.lifecycle:lifecycle-process:2.11.1] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ba41dd243b25462fd62ac91f0465c851\transformed\lifecycle-process-2.11.1\AndroidManifest.xml:29:13-31:52
+63                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+63-->[androidx.lifecycle:lifecycle-process:2.11.1] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ba41dd243b25462fd62ac91f0465c851\transformed\lifecycle-process-2.11.1\AndroidManifest.xml:30:17-78
+64                android:value="androidx.startup" />
+64-->[androidx.lifecycle:lifecycle-process:2.11.1] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ba41dd243b25462fd62ac91f0465c851\transformed\lifecycle-process-2.11.1\AndroidManifest.xml:31:17-49
+65            <meta-data
+65-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+66                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+66-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+67                android:value="androidx.startup" />
+67-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+68        </provider>
 69
-70        <receiver
-70-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
-71            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-71-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
-72            android:directBootAware="false"
-72-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
-73            android:enabled="true"
-73-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
-74            android:exported="true"
-74-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
-75            android:permission="android.permission.DUMP" >
-75-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
-76            <intent-filter>
-76-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
-77                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-77-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
-77-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
-78            </intent-filter>
-79            <intent-filter>
-79-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
-80                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-80-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
-80-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
-81            </intent-filter>
-82            <intent-filter>
-82-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
-83                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-83-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
-83-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
-84            </intent-filter>
-85            <intent-filter>
-85-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
-86                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-86-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
-86-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
-87            </intent-filter>
-88        </receiver>
-89    </application>
-90
-91</manifest>
+70        <service
+70-->[androidx.room:room-runtime-android:2.8.5] C:\Users\DELL\.gradle\caches\9.6.0\transforms\2f45be248f9706e808a693df0a0dc0bf\transformed\room-runtime\AndroidManifest.xml:24:9-28:63
+71            android:name="androidx.room.MultiInstanceInvalidationService"
+71-->[androidx.room:room-runtime-android:2.8.5] C:\Users\DELL\.gradle\caches\9.6.0\transforms\2f45be248f9706e808a693df0a0dc0bf\transformed\room-runtime\AndroidManifest.xml:25:13-74
+72            android:directBootAware="true"
+72-->[androidx.room:room-runtime-android:2.8.5] C:\Users\DELL\.gradle\caches\9.6.0\transforms\2f45be248f9706e808a693df0a0dc0bf\transformed\room-runtime\AndroidManifest.xml:26:13-43
+73            android:exported="false" />
+73-->[androidx.room:room-runtime-android:2.8.5] C:\Users\DELL\.gradle\caches\9.6.0\transforms\2f45be248f9706e808a693df0a0dc0bf\transformed\room-runtime\AndroidManifest.xml:27:13-37
+74
+75        <receiver
+75-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+76            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+76-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+77            android:directBootAware="false"
+77-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+78            android:enabled="true"
+78-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+79            android:exported="true"
+79-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+80            android:permission="android.permission.DUMP" >
+80-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+81            <intent-filter>
+81-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+82                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+82-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+82-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+83            </intent-filter>
+84            <intent-filter>
+84-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+85                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+85-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+85-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+86            </intent-filter>
+87            <intent-filter>
+87-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+88                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+88-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+88-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+89            </intent-filter>
+90            <intent-filter>
+90-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+91                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+91-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+91-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\DELL\.gradle\caches\9.6.0\transforms\ac9e6fcfb68a4a17d84f2b6d55fd9db8\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+92            </intent-filter>
+93        </receiver>
+94    </application>
+95
+96</manifest>

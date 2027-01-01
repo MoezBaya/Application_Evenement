@@ -22,9 +22,10 @@
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:debuggable="true"
         android:extractNativeLibs="false"
-        android:icon="@drawable/ic_evenement"
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/nom_application"
         android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:testOnly="true"
         android:theme="@style/Theme.GestionEvenements" >
         <activity
@@ -46,6 +47,10 @@
         <activity android:name="com.gestionevenements.ui.categories.CategoriesActivity" />
         <activity android:name="com.gestionevenements.ui.categories.FormulaireCategorieActivity" />
         <activity android:name="com.gestionevenements.ui.evenements.VillesActivity" />
+        <activity
+            android:name="com.gestionevenements.ui.evenements.ReservationActivity"
+            android:theme="@style/Theme.GestionEvenements.Clair" />
+        <activity android:name="com.gestionevenements.ui.ComptesActivity" />
 
         <provider
             android:name="androidx.startup.InitializationProvider"

@@ -6,7 +6,10 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
+import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.LinearLayout;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.Toast;
@@ -33,9 +36,14 @@ public class FormulaireEvenementActivity extends BaseActivity {
 
     private EvenementViewModel viewModel;
     private long evenementId;
-    private EditText champTitre, champDescription, champCapacite;
+    private EditText champTitre, champDescription;
     private Spinner listeTypes, listeVille;
-    private EditText champTarifs, champMax, champRemise;
+    private Spinner listeCapacite, listeMax, listeRemise;
+    private static final String TARIF_UNIQUE = "Tarif unique";
+    private static final String[] BILLETS = {"Les tout-petits · 0 à 2 ans",
+            "Enfants · 3 à 16 ans", "Adultes · 17 ans et plus", TARIF_UNIQUE};
+    private final List<CheckBox> casesTarifs = new ArrayList<>();
+    private final List<EditText> prixTarifs = new ArrayList<>();
     private final ArrayList<String> photos = new ArrayList<>();
     private final ArrayList<String> autresDates = new ArrayList<>();
     private SelecteurImage selecteur;
@@ -87,10 +95,15 @@ public class FormulaireEvenementActivity extends BaseActivity {
         }
         champTitre = findViewById(R.id.champTitre);
         champDescription = findViewById(R.id.champDescription);
-        champCapacite = findViewById(R.id.champCapacite);
-        champTarifs = findViewById(R.id.champTarifs);
-        champMax = findViewById(R.id.champMax);
-        champRemise = findViewById(R.id.champRemise);
+        listeCapacite = findViewById(R.id.listeCapacite);
+        listeMax = findViewById(R.id.listeMax);
+        listeRemise = findViewById(R.id.listeRemise);
+        choix(listeCapacite, 100, null, 10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 1000, 2000, 5000);
+        choix(listeMax, 0, "Sans limite", 0, 1, 2, 3, 4, 5, 6, 8, 10, 15, 20);
+        choix(listeRemise, 0, "Aucune", 0, 10, 20, 30, 40, 50, 60, 70);
+        for (String libelle : BILLETS) {
+            ajouterLigneTarif(libelle);
+        }
         findViewById(R.id.boutonAjouterDate).setOnClickListener(v ->
                 SelecteurDateHeure.choisir(this, dateDebut, date -> {
                     if (!autresDates.contains(date.toString()) && autresDates.size() < 30) {
@@ -135,6 +148,19 @@ public class FormulaireEvenementActivity extends BaseActivity {
         etat.putBoolean("dejaRempli", dejaRempli);
         etat.putStringArrayList("photos", photos);
         etat.putStringArrayList("autresDates", autresDates);
+        etat.putInt("capacite", valeur(listeCapacite));
+        etat.putInt("max", valeur(listeMax));
+        etat.putInt("remise", valeur(listeRemise));
+        ArrayList<String> libelles = new ArrayList<>();
+        ArrayList<String> montants = new ArrayList<>();
+        for (int i = 0; i < casesTarifs.size(); i++) {
+            if (casesTarifs.get(i).isChecked()) {
+                libelles.add(casesTarifs.get(i).getText().toString());
+                montants.add(texte(prixTarifs.get(i)));
+            }
+        }
+        etat.putStringArrayList("libelles", libelles);
+        etat.putStringArrayList("montants", montants);
         Categorie categorie = (Categorie) listeTypes.getSelectedItem();
         etat.putLong("categorie", categorie != null ? categorie.id : categorieChoisie);
     }
@@ -147,6 +173,14 @@ public class FormulaireEvenementActivity extends BaseActivity {
             photos.addAll(etat.getStringArrayList("photos"));
             autresDates.addAll(etat.getStringArrayList("autresDates"));
             afficherAutresDates();
+            selectionner(listeCapacite, etat.getInt("capacite"));
+            selectionner(listeMax, etat.getInt("max"));
+            selectionner(listeRemise, etat.getInt("remise"));
+            ArrayList<String> libelles = etat.getStringArrayList("libelles");
+            ArrayList<String> montants = etat.getStringArrayList("montants");
+            for (int i = 0; i < libelles.size(); i++) {
+                cocher(libelles.get(i), montants.get(i));
+            }
             categorieChoisie = etat.getLong("categorie");
             afficherDates();
         }
@@ -202,7 +236,7 @@ public class FormulaireEvenementActivity extends BaseActivity {
         dejaRempli = true;
         champTitre.setText(e.titre);
         champDescription.setText(e.description);
-        champCapacite.setText(String.valueOf(e.capacite));
+        selectionner(listeCapacite, e.capacite);
         if (e.ville != null) {
             listeVille.setSelection(e.ville.ordinal());
         }
@@ -215,14 +249,11 @@ public class FormulaireEvenementActivity extends BaseActivity {
             }
         }
         afficherAutresDates();
-        List<String> lignes = new ArrayList<>();
         for (Tarif t : e.tarifs) {
-            lignes.add(t.libelle + " = " + new java.math.BigDecimal(String.valueOf(t.prix))
-                    .stripTrailingZeros().toPlainString());
+            cocher(t.libelle, String.valueOf(Math.round(t.prix)));
         }
-        champTarifs.setText(String.join("\n", lignes));
-        champMax.setText(e.maxParCommande == null ? "" : String.valueOf(e.maxParCommande));
-        champRemise.setText(e.remise == null ? "" : String.valueOf(e.remise));
+        selectionner(listeMax, e.maxParCommande == null ? 0 : e.maxParCommande);
+        selectionner(listeRemise, e.remise == null ? 0 : e.remise);
         afficherImage();
         dateDebut = LocalDateTime.parse(e.dateDebut);
         dateFin = LocalDateTime.parse(e.dateFin);
@@ -240,54 +271,127 @@ public class FormulaireEvenementActivity extends BaseActivity {
         requete.description = texte(champDescription);
         requete.dateDebut = dateDebut.toString();
         requete.dateFin = dateFin.toString();
-        requete.capacite = Integer.parseInt(texte(champCapacite));
+        requete.capacite = valeur(listeCapacite);
         requete.categorieId = ((Categorie) listeTypes.getSelectedItem()).id;
         requete.imageUrls = photos;
         requete.imageUrl = photos.isEmpty() ? null : photos.get(0);
         requete.autresDates = autresDates;
         requete.tarifs = lireTarifs();
-        requete.maxParCommande = entier(champMax);
-        requete.remise = entier(champRemise);
+        requete.maxParCommande = valeur(listeMax) == 0 ? null : valeur(listeMax);
+        requete.remise = valeur(listeRemise);
         requete.ville = (Ville) listeVille.getSelectedItem();
         viewModel.enregistrer(evenementId, requete);
     }
 
-    private Integer entier(EditText champ) {
-        return texte(champ).isEmpty() ? null : Integer.valueOf(texte(champ));
+    // Une option de liste déroulante : un nombre et son texte
+    private static final class Option {
+        final int valeur;
+        final String texte;
+
+        Option(int valeur, String texte) {
+            this.valeur = valeur;
+            this.texte = texte;
+        }
+
+        @Override
+        public String toString() {
+            return texte;
+        }
     }
 
-    // Une ligne par catégorie : "Adulte = 35". Retourne null si une ligne est fausse.
+    // texteZero remplace "0" (Sans limite, Aucune)
+    private void choix(Spinner liste, int defaut, String texteZero, int... valeurs) {
+        ArrayAdapter<Option> options =
+                new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item);
+        for (int v : valeurs) {
+            options.add(new Option(v, v == 0 && texteZero != null ? texteZero : String.valueOf(v)));
+        }
+        liste.setAdapter(options);
+        selectionner(liste, defaut);
+    }
+
+    @SuppressWarnings("unchecked")
+    private void selectionner(Spinner liste, int valeur) {
+        ArrayAdapter<Option> options = (ArrayAdapter<Option>) liste.getAdapter();
+        for (int i = 0; i < options.getCount(); i++) {
+            if (options.getItem(i).valeur == valeur) {
+                liste.setSelection(i);
+                return;
+            }
+        }
+        // Ancienne valeur absente de la liste : on l'ajoute
+        options.add(new Option(valeur, String.valueOf(valeur)));
+        liste.setSelection(options.getCount() - 1);
+    }
+
+    private int valeur(Spinner liste) {
+        return ((Option) liste.getSelectedItem()).valeur;
+    }
+
+    private void ajouterLigneTarif(String libelle) {
+        LinearLayout liste = findViewById(R.id.listeBilletsForm);
+        View ligne = getLayoutInflater().inflate(R.layout.ligne_tarif, liste, false);
+        CheckBox coche = ligne.findViewById(R.id.caseTarif);
+        EditText prix = ligne.findViewById(R.id.prixTarif);
+        // Les lignes partagent les mêmes ids : ne pas laisser Android restaurer leur état
+        coche.setSaveEnabled(false);
+        prix.setSaveEnabled(false);
+        coche.setText(libelle);
+        coche.setOnCheckedChangeListener((bouton, cochee) -> {
+            prix.setEnabled(cochee);
+            if (cochee) {
+                decocherIncompatibles(libelle.equals(TARIF_UNIQUE));
+            }
+        });
+        casesTarifs.add(coche);
+        prixTarifs.add(prix);
+        liste.addView(ligne);
+    }
+
+    // "Tarif unique" ne se combine pas avec les catégories d'âge
+    private void decocherIncompatibles(boolean uniqueCoche) {
+        for (CheckBox autre : casesTarifs) {
+            if (autre.getText().toString().equals(TARIF_UNIQUE) != uniqueCoche) {
+                autre.setChecked(false);
+            }
+        }
+    }
+
+    private void cocher(String libelle, String montant) {
+        int position = -1;
+        for (int i = 0; i < casesTarifs.size(); i++) {
+            if (casesTarifs.get(i).getText().toString().equals(libelle)) {
+                position = i;
+            }
+        }
+        // Catégorie saisie dans une ancienne version
+        if (position < 0) {
+            ajouterLigneTarif(libelle);
+            position = casesTarifs.size() - 1;
+        }
+        prixTarifs.get(position).setText(montant);
+        casesTarifs.get(position).setChecked(true);
+    }
+
+    // Les catégories cochées avec leur prix
     private List<Tarif> lireTarifs() {
         List<Tarif> tarifs = new ArrayList<>();
-        for (String ligne : texte(champTarifs).split("\n")) {
-            if (ligne.trim().isEmpty()) {
-                continue;
-            }
-            String[] parties = ligne.split("=");
-            try {
-                double prix = Double.parseDouble(parties[1].trim().replace(',', '.'));
-                if (parties.length != 2 || parties[0].trim().isEmpty() || !(prix >= 0)) {
-                    return null;
-                }
-                tarifs.add(new Tarif(parties[0].trim(), prix));
-            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
-                return null;
+        for (int i = 0; i < casesTarifs.size(); i++) {
+            if (casesTarifs.get(i).isChecked()) {
+                tarifs.add(new Tarif(casesTarifs.get(i).getText().toString(),
+                        Integer.parseInt(texte(prixTarifs.get(i)))));
             }
         }
         return tarifs;
     }
 
     private boolean formulaireValide() {
-        if (lireTarifs() == null) {
-            champTarifs.setError(getString(R.string.tarifs_invalides));
-            return false;
+        for (int i = 0; i < casesTarifs.size(); i++) {
+            if (casesTarifs.get(i).isChecked() && !estRempli(prixTarifs.get(i))) {
+                return false;
+            }
         }
-        if (!(estRempli(champTitre) & estRempli(champDescription)
-                & estRempli(champCapacite))) {
-            return false;
-        }
-        if (texte(champCapacite).matches("0+")) {
-            champCapacite.setError(getString(R.string.capacite_invalide));
+        if (!(estRempli(champTitre) & estRempli(champDescription))) {
             return false;
         }
         if (dateDebut == null || dateFin == null || !dateFin.isAfter(dateDebut)) {
