@@ -96,4 +96,28 @@
     <string name="categorie_enregistree">Catégorie enregistrée</string>
     <string name="categorie_supprimee">Catégorie supprimée</string>
     <string name="confirmer_suppression_categorie">Supprimer la catégorie « %1$s » ?</string>
+    <string name="a_venir">À venir</string>
+    <string name="expires">Expirés</string>
+    <string name="aucun_billet_actif">Aucun billet actif</string>
+    <string name="billets_introuvables">Impossible de trouver les billets que vous avez réservés ?</string>
+    <string name="rafraichir">Rafraîchir</string>
+    <string name="confirmer">Confirmer</string>
+    <string name="annulation_impossible">Annulation impossible à moins de 5 jours de l\'événement.</string>
+    <string name="indisponible">Indisponible</string>
+    <string name="avis">Avis</string>
+    <string name="donner_avis">Donner mon avis</string>
+    <string name="commentaire">Votre commentaire</string>
+    <string name="supprimer_avis">Supprimer cet avis ?</string>
+    <string name="reserver">Réserver</string>
+    <string name="avant_de_reserver">Conditions de réservation</string>
+    <string name="accepter_reserver">J\'accepte et je réserve</string>
+    <string name="conditions">Annulation :\n• 15 jours ou plus avant : remboursement 90 %\n• de 5 à 14 jours avant : remboursement 50 %\n• moins de 5 jours avant : annulation impossible</string>
+    <string name="gerer_comptes">Gérer les utilisateurs</string>
+    <string name="ajouter_date">Ajouter une autre date</string>
+    <string name="vider_dates">Retirer les autres dates</string>
+    <string name="vider_photos">Retirer les photos</string>
+    <string name="tarifs_aide">Billets : une ligne par catégorie (Adulte = 35)</string>
+    <string name="tarifs_invalides">Écrivez chaque ligne comme : Adulte = 35</string>
+    <string name="max_commande">Maximum de billets par réservation (facultatif)</string>
+    <string name="remise">Remise en % (facultatif)</string>
 </resources>

@@ -1,5 +1,11 @@
 package com.gestionevenements.data.repository;
 
+import com.gestionevenements.model.Avis;
+import com.gestionevenements.model.Compte;
+import com.gestionevenements.model.Reservation;
+import com.gestionevenements.data.remote.dto.AvisRequete;
+import com.gestionevenements.data.remote.dto.CompteRequete;
+import com.gestionevenements.data.remote.dto.ReservationRequete;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Handler;
@@ -95,8 +101,8 @@ public class EvenementRepository {
         AppelApi.executer(contexte, api.supprimerEvenement(id), rappel);
     }
 
-    public void sinscrire(long id, Rappel<Void> rappel) {
-        AppelApi.executer(contexte, api.sinscrire(id), rappel);
+    public void sinscrire(long id, ReservationRequete requete, Rappel<Void> rappel) {
+        AppelApi.executer(contexte, api.sinscrire(id, requete), rappel);
     }
 
     public void annulerInscription(long id, Rappel<Void> rappel) {
@@ -107,7 +113,7 @@ public class EvenementRepository {
         AppelApi.executer(contexte, api.participants(id), rappel);
     }
 
-    public void mesInscriptions(Rappel<List<Evenement>> rappel) {
+    public void mesInscriptions(Rappel<List<Reservation>> rappel) {
         AppelApi.executer(contexte, api.mesInscriptions(), rappel);
     }
 
@@ -150,5 +156,25 @@ public class EvenementRepository {
 
     public void basculerFavori(long id, boolean favori, Rappel<Void> rappel) {
         AppelApi.executer(contexte, favori ? api.retirerFavori(id) : api.ajouterFavori(id), rappel);
+    }
+
+    public void avis(long id, Rappel<List<Avis>> rappel) {
+        AppelApi.executer(contexte, api.avis(id), rappel);
+    }
+
+    public void donnerAvis(long id, AvisRequete requete, Rappel<Void> rappel) {
+        AppelApi.executer(contexte, api.donnerAvis(id, requete), rappel);
+    }
+
+    public void supprimerAvis(long id, Rappel<Void> rappel) {
+        AppelApi.executer(contexte, api.supprimerAvis(id), rappel);
+    }
+
+    public void comptes(Rappel<List<Compte>> rappel) {
+        AppelApi.executer(contexte, api.comptes(), rappel);
+    }
+
+    public void modifierCompte(long id, CompteRequete requete, Rappel<Void> rappel) {
+        AppelApi.executer(contexte, api.modifierCompte(id, requete), rappel);
     }
 }

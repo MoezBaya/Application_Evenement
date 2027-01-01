@@ -1,5 +1,15 @@
 package com.gestionevenements.service;
 
+import com.gestionevenements.dto.TarifDto;
+import com.gestionevenements.dto.SeanceReponse;
+import com.gestionevenements.entity.Tarif;
+import com.gestionevenements.entity.Avis;
+import com.gestionevenements.entity.Inscription;
+import com.gestionevenements.entity.ImageEvenement;
+import com.gestionevenements.repository.AvisRepository;
+import com.gestionevenements.util.Horloge;
+import java.time.LocalDateTime;
+import java.util.Comparator;
 import com.gestionevenements.dto.EvenementReponse;
 import com.gestionevenements.dto.EvenementRequete;
 import com.gestionevenements.entity.*;
@@ -24,17 +34,20 @@ public class EvenementService {
     private final UtilisateurRepository utilisateurRepository;
     private final InscriptionRepository inscriptionRepository;
     private final FavoriRepository favoriRepository;
+    private final AvisRepository avisRepository;
 
 
     @Transactional(readOnly = true)
     public List<EvenementReponse> lister(Long categorieId, LocalDate date, String email) {
         Utilisateur utilisateur = trouverUtilisateur(email);
+        Long dernier = dernierPublie();
         return evenementRepository
                 .findAll(Sort.by("dateDebut"))
                 .stream()
                 .filter(e -> categorieId == null || e.getCategorie().getId().equals(categorieId))
-                .filter(e -> date == null || e.getDateDebut().toLocalDate().equals(date))
-                .map(e -> convertir(e, utilisateur))
+                .filter(e -> date == null || e.seances().stream()
+                        .anyMatch(d -> d.toLocalDate().equals(date)))
+                .map(e -> convertir(e, utilisateur, dernier))
                 .toList();
     }
 
@@ -55,8 +68,10 @@ public class EvenementService {
         Utilisateur utilisateur = trouverUtilisateur(email);
         Evenement evenement = trouverEvenement(id);
         verifierDroits(evenement, utilisateur);
-        if (requete.capacite() < compterInscrits(id)) {
-            throw new RegleMetierException("La capacité est inférieure au nombre d'inscrits");
+        for (LocalDateTime seance : evenement.seances()) {
+            if (requete.capacite() < placesPrises(evenement, seance)) {
+                throw new RegleMetierException("La capacité est inférieure au nombre d'inscrits");
+            }
         }
         remplir(evenement, requete);
         return convertir(evenement, utilisateur);
@@ -65,14 +80,16 @@ public class EvenementService {
     public void supprimer(Long id, String email) {
         Evenement evenement = trouverEvenement(id);
         verifierDroits(evenement, trouverUtilisateur(email));
+        // Supprimer d'abord ce qui référence l'événement
         inscriptionRepository.deleteByEvenementId(id);
-        evenementRepository.delete(evenement);
         favoriRepository.deleteByEvenementId(id);
+        avisRepository.deleteByEvenementId(id);
+        evenementRepository.delete(evenement);
     }
 
     public void verifierDroits(Evenement evenement, Utilisateur utilisateur) {
         boolean proprietaire = evenement.getOrganisateur().getId().equals(utilisateur.getId());
-        if (!proprietaire && utilisateur.getRole() != Role.ADMIN) {
+        if (!proprietaire && !utilisateur.getRole().estAdmin()) {
             throw new AccesRefuseException("Vous n'êtes pas le propriétaire de cet événement");
         }
     }
@@ -90,46 +107,105 @@ public class EvenementService {
         evenement.setDateFin(requete.dateFin());
         evenement.setCapacite(requete.capacite());
         evenement.setCategorie(categorie);
-        evenement.setVille(requete.ville());
-        remplacerImage(evenement, requete.imageUrl());
-
+        remplirBilletterie(evenement, requete);
+        remplacerImages(evenement, requete);
     }
 
-    private void remplacerImage(Evenement evenement, String url) {
-        evenement.getImages().clear();
-        if (url != null && !url.isBlank()) {
-            evenement.getImages().add(new ImageEvenement(evenement, url.trim()));
+    private void remplirBilletterie(Evenement evenement, EvenementRequete requete) {
+        List<TarifDto> tarifs = requete.tarifs() == null ? List.of() : requete.tarifs();
+        long noms = tarifs.stream().map(t -> t.libelle().trim().toLowerCase()).distinct().count();
+        if (noms != tarifs.size()) {
+            throw new RegleMetierException("Deux catégories de billets ont le même nom");
+        }
+        evenement.getTarifs().clear();
+        tarifs.forEach(t -> evenement.getTarifs().add(new Tarif(t.libelle().trim(), t.prix())));
+        evenement.getAutresDates().clear();
+        if (requete.autresDates() != null) {
+            evenement.getAutresDates().addAll(requete.autresDates().stream().distinct().toList());
+        }
+        evenement.setMaxParCommande(requete.maxParCommande());
+
+        int remise = requete.remise() == null ? 0 : requete.remise();
+        if (remise == 0) {
+            evenement.setRemise(null);
+            evenement.setDatePromo(null);
+        } else if (!Integer.valueOf(remise).equals(evenement.getRemise())) {
+            evenement.setRemise(remise);
+            evenement.setDatePromo(LocalDateTime.now());
         }
     }
 
+    private void remplacerImages(Evenement evenement, EvenementRequete requete) {
+        List<String> urls = requete.imageUrls();
+        if (urls == null) {
+            urls = requete.imageUrl() == null ? List.of() : List.of(requete.imageUrl());
+        }
+        evenement.getImages().clear();
+        urls.stream()
+                .filter(u -> u != null && !u.isBlank())
+                .forEach(u -> evenement.getImages().add(new ImageEvenement(evenement, u.trim())));
+    }
+
     public EvenementReponse convertir(Evenement e, Utilisateur utilisateur) {
+        return convertir(e, utilisateur, dernierPublie());
+    }
+
+    // Seul le dernier événement publié (ou mis en promo) depuis moins de 24 h est "nouveau"
+    private Long dernierPublie() {
+        LocalDateTime limite = LocalDateTime.now().minusDays(1);
+        return evenementRepository.findAll().stream()
+                .filter(e -> e.datePublication().isAfter(limite))
+                .max(Comparator.comparing(Evenement::datePublication))
+                .map(Evenement::getId)
+                .orElse(null);
+    }
+
+    public long placesPrises(Evenement e, LocalDateTime seance) {
+        return inscriptionRepository
+                .findByEvenementIdAndStatut(e.getId(), StatutInscription.CONFIRMEE).stream()
+                .filter(i -> i.seance().equals(seance))
+                .mapToLong(Inscription::personnes)
+                .sum();
+    }
+
+    private EvenementReponse convertir(Evenement e, Utilisateur utilisateur, Long dernier) {
         boolean inscrit = inscriptionRepository.existsByUtilisateurIdAndEvenementIdAndStatut(
                 utilisateur.getId(), e.getId(), StatutInscription.CONFIRMEE);
-        String imageUrl = e.getImages().isEmpty()
-                ? null
-                : e.getImages().get(0).getUrl();
+        List<String> images = e.getImages().stream().map(ImageEvenement::getUrl).toList();
+        List<SeanceReponse> seances = e.seances().stream()
+                .map(d -> new SeanceReponse(d, Math.max(0, e.getCapacite() - placesPrises(e, d))))
+                .toList();
+        SeanceReponse prochaine = seances.stream()
+                .filter(s -> s.date().isAfter(Horloge.maintenant()))
+                .findFirst()
+                .orElse(seances.get(seances.size() - 1));
+        List<Avis> avis = avisRepository.findByEvenementIdOrderByDateAvisDesc(e.getId());
         return new EvenementReponse(
                 e.getId(),
                 e.getTitre(),
                 e.getDescription(),
-                e.getVille().name(),
+                e.getVille() == null ? "" : e.getVille().name(),
                 e.getDateDebut(),
                 e.getDateFin(),
                 e.getCapacite(),
-                e.getCapacite() - compterInscrits(e.getId()),
+                prochaine.placesRestantes(),
                 e.getCategorie().getId(),
                 e.getCategorie().getType().name(),
                 e.getOrganisateur().getId(),
                 e.getOrganisateur().getNomComplet(),
-                imageUrl,
+                images.isEmpty() ? null : images.get(0),
                 inscrit,
                 e.getVille(),
-                favoriRepository.existsByUtilisateurIdAndEvenementId(utilisateur.getId(), e.getId()));
-    }
-
-    private long compterInscrits(Long evenementId) {
-        return inscriptionRepository.countByEvenementIdAndStatut(
-                evenementId, StatutInscription.CONFIRMEE);
+                favoriRepository.existsByUtilisateurIdAndEvenementId(utilisateur.getId(), e.getId()),
+                e.getTarifs().stream().map(t -> new TarifDto(t.getLibelle(), t.getPrix())).toList(),
+                seances,
+                prochaine.date(),
+                e.getMaxParCommande(),
+                e.getRemise(),
+                images,
+                avis.stream().mapToInt(Avis::getNote).average().orElse(0),
+                avis.size(),
+                e.getId().equals(dernier));
     }
 
     public Evenement trouverEvenement(Long id) {

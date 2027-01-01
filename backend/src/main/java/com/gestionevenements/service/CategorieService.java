@@ -33,14 +33,12 @@ public class CategorieService {
     }
 
     public CategorieReponse modifier(Long id, CategorieRequete requete) {
-        TypeCategorie type = requete.type();
-        if (!categorieRepository.existsById(id)) {
-            throw new RuntimeException(" càtegorie non trouvé ");
-        }
-        if (categorieRepository.existsByType(type)) {
+        Categorie categorie = trouver(id);
+        if (categorie.getType() != requete.type()
+                && categorieRepository.existsByType(requete.type())) {
             throw new RegleMetierException("Cette catégorie existe déjà");
         }
-        return enregistrer(trouver(id), requete);
+        return enregistrer(categorie, requete);
     }
 
     public void supprimer(Long id) {

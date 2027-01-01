@@ -48,7 +48,11 @@ public class SessionManager {
     }
 
     public boolean estAdmin() {
-        return Constantes.ROLE_ADMIN.equals(preferences.getString("role", null));
+        return Constantes.ROLE_ADMIN.equals(getRole()) || estSuperAdmin();
+    }
+
+    public boolean estSuperAdmin() {
+        return "SUPER_ADMIN".equals(getRole());
     }
 
     public boolean peutCreer() {

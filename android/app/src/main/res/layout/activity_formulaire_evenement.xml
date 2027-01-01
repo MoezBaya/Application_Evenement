@@ -65,7 +65,19 @@
                 android:layout_height="wrap_content"
                 android:text="@string/date_fin" />
 
-            <com.google.android.material.textfield.TextInputLayout
+            <TextView android:id="@+id/texteAutresDates" android:layout_width="match_parent" android:layout_height="wrap_content" />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonAjouterDate" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/ajouter_date" />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonViderDates" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/vider_dates" />
+<com.google.android.material.textfield.TextInputLayout style="@style/Champ" android:hint="@string/tarifs_aide">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/champTarifs" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textMultiLine|textCapSentences" android:minLines="2" />
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout style="@style/Champ" android:hint="@string/max_commande">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/champMax" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="4" />
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout style="@style/Champ" android:hint="@string/remise">
+<com.google.android.material.textfield.TextInputEditText android:id="@+id/champRemise" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="number" android:maxLength="2" />
+</com.google.android.material.textfield.TextInputLayout>
+<com.google.android.material.textfield.TextInputLayout
                 style="@style/Champ"
                 android:hint="@string/capacite">
                 <com.google.android.material.textfield.TextInputEditText
@@ -89,7 +101,9 @@
             <com.google.android.material.imageview.ShapeableImageView android:id="@+id/apercuImage" android:layout_width="match_parent" android:layout_height="180dp" android:scaleType="centerCrop" android:contentDescription="@null" app:shapeAppearanceOverlay="@style/Arrondi"  />
 <com.google.android.material.button.MaterialButton android:id="@+id/boutonChoisirImage" style="@style/Widget.Material3.Button.OutlinedButton" android:text="@string/choisir_image" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="8dp" />
 
-            <ProgressBar
+            <TextView android:id="@+id/textePhotos" android:layout_width="match_parent" android:layout_height="wrap_content" />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonViderPhotos" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/vider_photos" />
+<ProgressBar
                 android:id="@+id/progression"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

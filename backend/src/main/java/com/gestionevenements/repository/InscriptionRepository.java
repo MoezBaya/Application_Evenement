@@ -19,5 +19,7 @@ public interface InscriptionRepository extends JpaRepository<Inscription, Long> 
 
     List<Inscription> findByUtilisateurIdAndStatut(Long utilisateurId, StatutInscription statut);
 
+    List<Inscription> findByUtilisateurId(Long utilisateurId);
+
     void deleteByEvenementId(Long evenementId);
 }

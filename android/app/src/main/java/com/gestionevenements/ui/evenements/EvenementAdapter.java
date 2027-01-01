@@ -3,7 +3,6 @@ package com.gestionevenements.ui.evenements;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -15,30 +14,33 @@ import com.gestionevenements.R;
 import com.gestionevenements.model.Evenement;
 import com.gestionevenements.util.FormatDate;
 import com.gestionevenements.util.Images;
-import com.gestionevenements.util.Preferences;
+import com.gestionevenements.util.Prix;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Consumer;
 
-/** Cartes d'événements : grandes cartes, ou affiches numérotées pour le Top 5. */
+/** Cartes d'événements. La réservation se fait depuis l'écran de détail. */
 public class EvenementAdapter extends RecyclerView.Adapter<EvenementAdapter.Vue> {
 
     private final List<Evenement> evenements = new ArrayList<>();
     private final int disposition;
     private final Consumer<Evenement> auClic;
-
-    private final Consumer<Evenement> auClicInscription;
     private final Consumer<Evenement> auClicFavori;
+    private final Consumer<Evenement> auClicAnnuler;
 
     public EvenementAdapter(int disposition, Consumer<Evenement> auClic,
-                            Consumer<Evenement> auClicInscription,
-                            Consumer<Evenement> auClicFavori) {
+                            Consumer<Evenement> auClicFavori, Consumer<Evenement> auClicAnnuler) {
         this.disposition = disposition;
         this.auClic = auClic;
-        this.auClicInscription = auClicInscription;
         this.auClicFavori = auClicFavori;
+        this.auClicAnnuler = auClicAnnuler;
+    }
+
+    public EvenementAdapter(int disposition, Consumer<Evenement> auClic,
+                            Consumer<Evenement> auClicFavori) {
+        this(disposition, auClic, auClicFavori, null);
     }
 
     public void afficher(List<Evenement> liste) {
@@ -66,29 +68,36 @@ public class EvenementAdapter extends RecyclerView.Adapter<EvenementAdapter.Vue>
             vue.rang.setText(String.valueOf(position + 1));
         }
         if (vue.lieu != null) {
-            vue.lieu.setText(e.ville == null ? e.lieu : e.lieu + " · " + e.ville.libelle);
-            vue.date.setText(FormatDate.lisible(e.dateDebut));
+            vue.lieu.setText(e.ville == null ? e.lieu : e.ville.libelle);
+            vue.date.setText(FormatDate.lisible(e.prochaine()));
+            String note = e.nbAvis == 0 ? ""
+                    : String.format(Locale.FRANCE, "★ %.1f (%d)  ·  ", e.noteMoyenne, e.nbAvis);
+            vue.places.setText(note + Prix.format(e.prixMinimum()));
             afficherBadge(vue.badge, e);
-            afficherInscription(vue, e);
+        }
+        if (vue.annuler != null) {
+            vue.annuler.setVisibility(auClicAnnuler != null ? View.VISIBLE : View.GONE);
+            if (auClicAnnuler != null) {
+                vue.annuler.setOnClickListener(v -> auClicAnnuler.accept(e));
+            }
         }
     }
 
-    private void afficherInscription(Vue vue, Evenement e) {
-        vue.places.setText(vue.itemView.getContext().getString(
-                R.string.format_places, e.placesRestantes, e.capacite));
-        boolean commence = e.dateDebut.compareTo(LocalDateTime.now().toString()) <= 0;
-        boolean complet = e.placesRestantes <= 0;
-        vue.inscription.setText(e.inscrit ? R.string.annuler_inscription
-                : complet ? R.string.complet : R.string.sinscrire);
-        vue.inscription.setEnabled(e.inscrit || (!complet && !commence));
-        vue.inscription.setOnClickListener(v -> auClicInscription.accept(e));
-    }
-
     private void afficherBadge(TextView badge, Evenement e) {
-        boolean complet = e.capacite > 0 && e.placesRestantes <= 0;
-        boolean presqueComplet = e.capacite > 0 && e.placesRestantes <= e.capacite / 5;
-        badge.setVisibility(complet || presqueComplet ? View.VISIBLE : View.GONE);
-        badge.setText(complet ? R.string.complet : R.string.dernieres_places);
+        List<String> textes = new ArrayList<>();
+        if (e.nouveau) {
+            textes.add("NOUVEAU");
+        }
+        if (e.remise != null && e.remise > 0) {
+            textes.add("PROMO -" + e.remise + "%");
+        }
+        if (e.capacite > 0 && e.placesRestantes <= 0) {
+            textes.add("COMPLET");
+        } else if (e.capacite > 0 && e.placesRestantes <= e.capacite / 5) {
+            textes.add("DERNIÈRES PLACES");
+        }
+        badge.setVisibility(textes.isEmpty() ? View.GONE : View.VISIBLE);
+        badge.setText(String.join("  ·  ", textes));
     }
 
     @Override
@@ -98,15 +107,9 @@ public class EvenementAdapter extends RecyclerView.Adapter<EvenementAdapter.Vue>
 
     static class Vue extends RecyclerView.ViewHolder {
         final ImageView image;
-        final TextView titre;
-        final TextView lieu;
-        final TextView date;
-        final TextView badge;
-        final TextView rang;
+        final TextView titre, lieu, date, badge, rang, places;
         final ImageButton favori;
-        final TextView places;
-        final Button inscription;
-
+        final ImageButton annuler;
 
         Vue(View vue) {
             super(vue);
@@ -118,7 +121,7 @@ public class EvenementAdapter extends RecyclerView.Adapter<EvenementAdapter.Vue>
             rang = vue.findViewById(R.id.texteRang);
             favori = vue.findViewById(R.id.boutonFavori);
             places = vue.findViewById(R.id.textePlaces);
-            inscription = vue.findViewById(R.id.boutonInscription);
+            annuler = vue.findViewById(R.id.boutonAnnuler);
         }
     }
 }

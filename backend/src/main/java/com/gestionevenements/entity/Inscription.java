@@ -1,5 +1,6 @@
 package com.gestionevenements.entity;
 
+import java.math.BigDecimal;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import lombok.Getter;
@@ -33,4 +34,31 @@ public class Inscription {
 
     @Column(name = "date_presence")
     private LocalDateTime datePresence;
+
+    @Column(name = "date_seance")
+    private LocalDateTime dateSeance;
+
+    @Column(name = "nb_personnes")
+    private Integer nbPersonnes;
+
+    @Column(length = 500)
+    private String detail;
+
+    @Column(precision = 12, scale = 3)
+    private BigDecimal montant;
+
+    @Column(name = "montant_rembourse", precision = 12, scale = 3)
+    private BigDecimal montantRembourse;
+
+    public int personnes() {
+        return nbPersonnes == null ? 1 : nbPersonnes;
+    }
+
+    public LocalDateTime seance() {
+        return dateSeance != null ? dateSeance : evenement.getDateDebut();
+    }
+
+    public BigDecimal montantPaye() {
+        return montant == null ? BigDecimal.ZERO : montant;
+    }
 }

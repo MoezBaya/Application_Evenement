@@ -35,6 +35,9 @@ public class JwtFilter extends OncePerRequestFilter {
         try {
             String email = jwtUtil.extraireEmail(token);
             UserDetails details = serviceUtilisateurDetails.loadUserByUsername(email);
+            if (!details.isEnabled()) {
+                return;
+            }
             var authentification = new UsernamePasswordAuthenticationToken(
                     details, null, details.getAuthorities());
             SecurityContextHolder.getContext().setAuthentication(authentification);

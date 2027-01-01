@@ -13,8 +13,8 @@ android {
         versionCode 1
         versionName "1.0"
 
-        buildConfigField "String", "URL_API", '"https://gestion-evenements-api-pj1q.onrender.com/"'
-       // buildConfigField "String", "URL_API", '"http://172.23.137.16:8080/"'
+       // buildConfigField "String", "URL_API", '"https://gestion-evenements-api-pj1q.onrender.com/"'
+        buildConfigField "String", "URL_API", '"http://172.23.137.16:8080/"'
     }
 
     buildFeatures {

@@ -1,5 +1,6 @@
 package com.gestionevenements.service;
 
+import com.gestionevenements.exception.AccesRefuseException;
 import com.gestionevenements.dto.ConnexionReponse;
 import com.gestionevenements.dto.ConnexionRequete;
 import com.gestionevenements.dto.InscriptionCompteRequete;
@@ -48,6 +49,9 @@ public class AuthService {
                 .filter(u -> encodeur.matches(requete.motDePasse(), u.getMotDePasseHash()))
                 .orElseThrow(IdentifiantsInvalidesException::new);
 
+        if (utilisateur.estBloque()) {
+            throw new AccesRefuseException("Ce compte est bloqué");
+        }
         String token = jwtUtil.genererToken(utilisateur.getEmail());
         return new ConnexionReponse(token, utilisateur.getId(), utilisateur.getNomComplet(),
                 utilisateur.getEmail(), utilisateur.getRole().name());
@@ -60,6 +64,9 @@ public class AuthService {
         if (requete.role() == Role.ADMIN
                 && (codeAdmin.isBlank() || !codeAdmin.equals(requete.codeAdmin()))) {
             throw new RegleMetierException("Code administrateur incorrect");
+        }
+        if (requete.role() == Role.SUPER_ADMIN) {
+            throw new AccesRefuseException("Ce rôle ne peut pas être choisi");
         }
         return requete.role();
     }

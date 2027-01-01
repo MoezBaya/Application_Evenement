@@ -49,8 +49,17 @@
 </androidx.core.widget.NestedScrollView>
 <androidx.core.widget.NestedScrollView android:id="@+id/ongletBillets" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="88dp">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mes_inscriptions" style="@style/TitreSection"  />
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteBilletsVide" android:gravity="center" android:padding="24dp" android:text="@string/aucun_billet" android:visibility="gone" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/billets" style="@style/TitreSection" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingHorizontal="16dp">
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonAVenir" style="@style/Puce" android:text="@string/a_venir" />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonExpires" style="@style/Puce" android:text="@string/expires" />
+</LinearLayout>
+<LinearLayout android:id="@+id/blocBilletsVide" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:padding="32dp">
+<ImageView android:layout_width="160dp" android:layout_height="160dp" android:src="@drawable/ic_jumelles" android:contentDescription="@null" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingVertical="16dp" android:textSize="22sp" android:textStyle="bold" android:text="@string/aucun_billet_actif" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="@color/gris" android:text="@string/billets_introuvables" />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonRafraichir" style="@style/Bouton" android:text="@string/rafraichir" />
+</LinearLayout>
 <androidx.recyclerview.widget.RecyclerView android:id="@+id/listeBillets" android:layout_width="match_parent" android:layout_height="wrap_content" android:nestedScrollingEnabled="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"  />
 </LinearLayout>
 </androidx.core.widget.NestedScrollView>
@@ -60,6 +69,7 @@
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp">
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteNom" android:textSize="20sp" android:textStyle="bold" />
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/texteEmail" android:textColor="@color/gris" android:layout_marginBottom="24dp" />
+<com.google.android.material.button.MaterialButton android:id="@+id/boutonGererComptes" style="@style/Bouton" android:text="@string/gerer_comptes" />
 <com.google.android.material.button.MaterialButton android:id="@+id/boutonGererCategories" style="@style/Bouton" android:text="@string/gerer_categories"  />
 <com.google.android.material.button.MaterialButton android:id="@+id/boutonNouvelEvenement" style="@style/Bouton" android:text="@string/nouvel_evenement"  />
 <com.google.android.material.button.MaterialButton android:id="@+id/boutonDeconnexion" style="@style/Widget.Material3.Button.OutlinedButton" android:text="@string/deconnexion" android:layout_width="match_parent" android:layout_height="wrap_content" />

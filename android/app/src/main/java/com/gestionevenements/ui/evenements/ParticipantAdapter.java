@@ -34,7 +34,10 @@ public class ParticipantAdapter extends RecyclerView.Adapter<ParticipantAdapter.
     public void onBindViewHolder(@NonNull Vue vue, int position) {
         Inscription p = participants.get(position);
         vue.texte.setText(vue.itemView.getContext()
-                .getString(R.string.format_participant, p.nomComplet, p.email, p.statut));
+                .getString(R.string.format_participant, p.nomComplet, p.email, p.statut)
+                + "\n" + com.gestionevenements.util.FormatDate.lisible(p.dateSeance)
+                + "\n" + (p.detail == null ? "" : p.detail)
+                + " · " + com.gestionevenements.util.Prix.format(p.montant));
     }
 
     @Override

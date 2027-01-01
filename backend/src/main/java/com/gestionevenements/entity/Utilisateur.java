@@ -33,6 +33,12 @@ public class Utilisateur {
     @Column(name = "date_creation", nullable = false)
     private LocalDateTime dateCreation;
 
+    private Boolean bloque;
+
+    public boolean estBloque() {
+        return Boolean.TRUE.equals(bloque);
+    }
+
     @PrePersist
     public void prePersist() {
         if (dateCreation == null) {

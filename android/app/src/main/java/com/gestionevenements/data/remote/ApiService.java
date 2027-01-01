@@ -1,5 +1,11 @@
 package com.gestionevenements.data.remote;
 
+import com.gestionevenements.model.Avis;
+import com.gestionevenements.model.Compte;
+import com.gestionevenements.model.Reservation;
+import com.gestionevenements.data.remote.dto.AvisRequete;
+import com.gestionevenements.data.remote.dto.CompteRequete;
+import com.gestionevenements.data.remote.dto.ReservationRequete;
 import com.gestionevenements.data.remote.dto.CategorieRequete;
 import com.gestionevenements.data.remote.dto.ImageReponse;
 import okhttp3.MultipartBody;
@@ -40,7 +46,7 @@ public interface ApiService {
     Call<Void> supprimerEvenement(@Path("id") long id);
 
     @POST("api/evenements/{id}/inscription")
-    Call<Void> sinscrire(@Path("id") long id);
+    Call<Void> sinscrire(@Path("id") long id, @Body ReservationRequete requete);
 
     @DELETE("api/evenements/{id}/inscription")
     Call<Void> annulerInscription(@Path("id") long id);
@@ -49,7 +55,7 @@ public interface ApiService {
     Call<List<Inscription>> participants(@Path("id") long id);
 
     @GET("api/mes-inscriptions")
-    Call<List<Evenement>> mesInscriptions();
+    Call<List<Reservation>> mesInscriptions();
 
     @GET("api/categories")
     Call<List<Categorie>> categories();
@@ -66,4 +72,19 @@ public interface ApiService {
     @Multipart
     @POST("api/images")
     Call<ImageReponse> envoyerImage(@Part MultipartBody.Part fichier);
+
+    @GET("api/evenements/{id}/avis")
+    Call<List<Avis>> avis(@Path("id") long id);
+
+    @POST("api/evenements/{id}/avis")
+    Call<Void> donnerAvis(@Path("id") long id, @Body AvisRequete requete);
+
+    @DELETE("api/avis/{id}")
+    Call<Void> supprimerAvis(@Path("id") long id);
+
+    @GET("api/utilisateurs")
+    Call<List<Compte>> comptes();
+
+    @PUT("api/utilisateurs/{id}")
+    Call<Void> modifierCompte(@Path("id") long id, @Body CompteRequete requete);
 }

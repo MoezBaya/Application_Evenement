@@ -1,8 +1,8 @@
 package com.gestionevenements.security;
 
+import com.gestionevenements.entity.Role;
 import com.gestionevenements.entity.Utilisateur;
 import com.gestionevenements.repository.UtilisateurRepository;
-import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -23,7 +23,10 @@ public class ServiceUtilisateurDetails implements UserDetailsService {
         return User
                 .withUsername(utilisateur.getEmail())
                 .password(utilisateur.getMotDePasseHash())
-                .roles(utilisateur.getRole().name())
+                .roles(utilisateur.getRole() == Role.SUPER_ADMIN
+                        ? new String[]{"SUPER_ADMIN", "ADMIN"}
+                        : new String[]{utilisateur.getRole().name()})
+                .disabled(utilisateur.estBloque())
                 .build();
     }
 }

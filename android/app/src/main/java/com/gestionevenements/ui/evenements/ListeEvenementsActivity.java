@@ -1,5 +1,9 @@
 package com.gestionevenements.ui.evenements;
 
+import com.gestionevenements.ui.ComptesActivity;
+import com.gestionevenements.model.Reservation;
+import com.gestionevenements.model.Seance;
+import com.gestionevenements.ui.Annulation;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
@@ -31,7 +35,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.TreeSet;
 
 public class ListeEvenementsActivity extends BaseActivity {
 
@@ -39,7 +42,9 @@ public class ListeEvenementsActivity extends BaseActivity {
     private Preferences preferences;
     private BottomNavigationView navigation;
     private EditText champRecherche;
-    private EvenementAdapter top, tous, resultats, favoris, billets;
+    private EvenementAdapter top, tous, resultats, favoris;
+    private BilletAdapter billets;
+    private boolean voirExpires;
     private CategorieAdapter categoriesAccueil, categoriesRecherche;
 
     private Categorie categorie;
@@ -71,10 +76,12 @@ public class ListeEvenementsActivity extends BaseActivity {
         afficherOnglet(navigation.getSelectedItemId());
 
         viewModel.getEvenements().observe(this, liste -> rafraichir());
-        viewModel.getInscriptions().observe(this, liste -> {
-            billets.afficher(liste);
-            afficherSi(R.id.texteBilletsVide, liste.isEmpty());
-        });
+        viewModel.getInscriptions().observe(this, liste -> afficherBillets());
+        findViewById(R.id.boutonAVenir).setOnClickListener(v -> choisirBillets(false));
+        findViewById(R.id.boutonExpires).setOnClickListener(v -> choisirBillets(true));
+        findViewById(R.id.boutonRafraichir).setOnClickListener(
+                v -> viewModel.chargerMesInscriptions());
+        choisirBillets(false);
         viewModel.getCategories().observe(this, liste -> {
             categoriesAccueil.afficher(liste);
             categoriesRecherche.afficher(liste);
@@ -96,26 +103,39 @@ public class ListeEvenementsActivity extends BaseActivity {
         viewModel.chargerMesInscriptions();
     }
 
-    // ListeEvenementsActivity.java : badel lier(), na7i apresFavori()
     private EvenementAdapter lier(int vue, int disposition) {
         EvenementAdapter adapter = new EvenementAdapter(disposition, this::ouvrirDetail,
-                this::basculerInscription,
-                e -> viewModel.basculerFavori(e.id, e.favori, this::recharger));
+                e -> viewModel.basculerFavori(e.id, e.favori, viewModel::chargerEvenements));
         ((RecyclerView) findViewById(vue)).setAdapter(adapter);
         return adapter;
     }
 
-    private void basculerInscription(Evenement e) {
-        if (e.inscrit) {
-            viewModel.annulerInscription(e.id, this::recharger);
-        } else {
-            viewModel.sinscrire(e.id, this::recharger);
-        }
+    private void choisirBillets(boolean expires) {
+        voirExpires = expires;
+        findViewById(R.id.boutonAVenir).setAlpha(expires ? 0.5f : 1f);
+        findViewById(R.id.boutonExpires).setAlpha(expires ? 1f : 0.5f);
+        afficherBillets();
     }
 
-    private void recharger() {
-        viewModel.chargerEvenements();
-        viewModel.chargerMesInscriptions();
+    private void afficherBillets() {
+        List<Reservation> liste = new ArrayList<>();
+        List<Reservation> toutes = viewModel.getInscriptions().getValue();
+        if (toutes != null) {
+            for (Reservation r : toutes) {
+                if (r.expire == voirExpires) {
+                    liste.add(r);
+                }
+            }
+        }
+        billets.afficher(liste);
+        afficherSi(R.id.blocBilletsVide, liste.isEmpty());
+    }
+
+    private void annuler(Reservation r) {
+        Annulation.confirmer(this, r, () -> viewModel.annulerInscription(r.evenement.id, () -> {
+            viewModel.chargerMesInscriptions();
+            viewModel.chargerEvenements();
+        }));
     }
 
     private void choisirVille() {
@@ -127,7 +147,8 @@ public class ListeEvenementsActivity extends BaseActivity {
         tous = lier(R.id.listeTous, R.layout.item_evenement);
         resultats = lier(R.id.listeResultats, R.layout.item_evenement);
         favoris = lier(R.id.listeFavoris, R.layout.item_evenement);
-        billets = lier(R.id.listeBillets, R.layout.item_evenement);
+        billets = new BilletAdapter(r -> ouvrirDetail(r.evenement), this::annuler);
+        ((RecyclerView) findViewById(R.id.listeBillets)).setAdapter(billets);
 
         categoriesAccueil = new CategorieAdapter(
                 R.layout.item_categorie_horizontale, this::choisirCategorie, null);
@@ -209,8 +230,6 @@ public class ListeEvenementsActivity extends BaseActivity {
     // fi rafraichir() : mel "String ville" 7atta "tous.afficher" (exclu)
 
     private void rafraichir() {
-        String ville = preferences.getVille();
-
         String choix = preferences.getVille();
         ((TextView) findViewById(R.id.boutonVille)).setText(getString(R.string.format_ville,
                 choix.isEmpty() ? getString(R.string.toutes_les_villes)
@@ -235,7 +254,7 @@ public class ListeEvenementsActivity extends BaseActivity {
         String maintenant = java.time.LocalDateTime.now().toString();
         List<Evenement> populaires = new ArrayList<>();
         for (Evenement e : dansLaVille) {
-            if (e.dateDebut.compareTo(maintenant) > 0) {
+            if (e.prochaine().compareTo(maintenant) > 0) {
                 populaires.add(e);
             }
         }
@@ -256,9 +275,9 @@ public class ListeEvenementsActivity extends BaseActivity {
         boolean filtreActif = !mot.isEmpty() || categorie != null || date != null;
         List<Evenement> liste = new ArrayList<>();
         for (Evenement e : source) {
-            if ((e.titre + " " + e.lieu).toLowerCase(Locale.FRANCE).contains(mot)
+            if ((e.titre + " " + (e.ville == null ? "" : e.ville.libelle)).toLowerCase(Locale.FRANCE).contains(mot)
                     && (categorie == null || e.categorieId == categorie.id)
-                    && (date == null || e.dateDebut.startsWith(date.toString()))) {
+                    && (date == null || proposeLe(e, date.toString()))) {
                 liste.add(e);
             }
         }
@@ -273,6 +292,15 @@ public class ListeEvenementsActivity extends BaseActivity {
         afficherSi(R.id.texteResultatsVide, filtreActif && liste.isEmpty());
     }
 
+    private boolean proposeLe(Evenement e, String jour) {
+        for (Seance seance : e.seances) {
+            if (seance.date.startsWith(jour)) {
+                return true;
+            }
+        }
+        return e.dateDebut.startsWith(jour);
+    }
+
     private void configurerProfil() {
         SessionManager session = new SessionManager(this);
         ((TextView) findViewById(R.id.texteNom)).setText(session.getNomComplet());
@@ -280,6 +308,9 @@ public class ListeEvenementsActivity extends BaseActivity {
                 String.join("\n", session.getEmail(), session.getRole()));
         afficherSi(R.id.boutonGererCategories, session.estAdmin());
         afficherSi(R.id.boutonNouvelEvenement, session.peutCreer());
+        afficherSi(R.id.boutonGererComptes, session.estSuperAdmin());
+        findViewById(R.id.boutonGererComptes).setOnClickListener(
+                v -> startActivity(new Intent(this, ComptesActivity.class)));
         findViewById(R.id.boutonGererCategories).setOnClickListener(
                 v -> startActivity(new Intent(this, CategoriesActivity.class)));
         View.OnClickListener nouveau =

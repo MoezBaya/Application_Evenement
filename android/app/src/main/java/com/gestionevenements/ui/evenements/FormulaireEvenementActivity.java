@@ -1,5 +1,9 @@
 package com.gestionevenements.ui.evenements;
 
+import com.gestionevenements.model.Seance;
+import com.gestionevenements.model.Tarif;
+import android.widget.TextView;
+import java.util.ArrayList;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -31,7 +35,9 @@ public class FormulaireEvenementActivity extends BaseActivity {
     private long evenementId;
     private EditText champTitre, champDescription, champCapacite;
     private Spinner listeTypes, listeVille;
-    private String imageUrl;
+    private EditText champTarifs, champMax, champRemise;
+    private final ArrayList<String> photos = new ArrayList<>();
+    private final ArrayList<String> autresDates = new ArrayList<>();
     private SelecteurImage selecteur;
     private LocalDateTime dateDebut, dateFin;
     private long categorieChoisie;
@@ -49,7 +55,10 @@ public class FormulaireEvenementActivity extends BaseActivity {
         observerEtat(viewModel, findViewById(R.id.progression),
                 findViewById(R.id.boutonEnregistrer), findViewById(R.id.boutonChoisirImage));
         viewModel.getImageEnvoyee().observe(this, url -> {
-            imageUrl = url;
+            // Ignorer la valeur déjà reçue après une rotation
+            if (!photos.contains(url) && photos.size() < 6) {
+                photos.add(url);
+            }
             afficherImage();
         });
         selecteur = new SelecteurImage(this, viewModel::envoyerImage);
@@ -79,6 +88,24 @@ public class FormulaireEvenementActivity extends BaseActivity {
         champTitre = findViewById(R.id.champTitre);
         champDescription = findViewById(R.id.champDescription);
         champCapacite = findViewById(R.id.champCapacite);
+        champTarifs = findViewById(R.id.champTarifs);
+        champMax = findViewById(R.id.champMax);
+        champRemise = findViewById(R.id.champRemise);
+        findViewById(R.id.boutonAjouterDate).setOnClickListener(v ->
+                SelecteurDateHeure.choisir(this, dateDebut, date -> {
+                    if (!autresDates.contains(date.toString()) && autresDates.size() < 30) {
+                        autresDates.add(date.toString());
+                    }
+                    afficherAutresDates();
+                }));
+        findViewById(R.id.boutonViderDates).setOnClickListener(v -> {
+            autresDates.clear();
+            afficherAutresDates();
+        });
+        findViewById(R.id.boutonViderPhotos).setOnClickListener(v -> {
+            photos.clear();
+            afficherImage();
+        });
         listeTypes = findViewById(R.id.listeTypes);
 
 
@@ -106,7 +133,8 @@ public class FormulaireEvenementActivity extends BaseActivity {
         etat.putSerializable("dateDebut", dateDebut);
         etat.putSerializable("dateFin", dateFin);
         etat.putBoolean("dejaRempli", dejaRempli);
-        etat.putString("imageUrl", imageUrl);
+        etat.putStringArrayList("photos", photos);
+        etat.putStringArrayList("autresDates", autresDates);
         Categorie categorie = (Categorie) listeTypes.getSelectedItem();
         etat.putLong("categorie", categorie != null ? categorie.id : categorieChoisie);
     }
@@ -116,14 +144,26 @@ public class FormulaireEvenementActivity extends BaseActivity {
             dateDebut = (LocalDateTime) etat.getSerializable("dateDebut");
             dateFin = (LocalDateTime) etat.getSerializable("dateFin");
             dejaRempli = etat.getBoolean("dejaRempli");
-            imageUrl = etat.getString("imageUrl");
+            photos.addAll(etat.getStringArrayList("photos"));
+            autresDates.addAll(etat.getStringArrayList("autresDates"));
+            afficherAutresDates();
             categorieChoisie = etat.getLong("categorie");
             afficherDates();
         }
     }
 
     private void afficherImage() {
-        Images.charger(findViewById(R.id.apercuImage), imageUrl);
+        Images.charger(findViewById(R.id.apercuImage),
+                photos.isEmpty() ? null : photos.get(photos.size() - 1));
+        ((TextView) findViewById(R.id.textePhotos)).setText(photos.size() + " / 6 photo(s)");
+    }
+
+    private void afficherAutresDates() {
+        List<String> lignes = new ArrayList<>();
+        for (String date : autresDates) {
+            lignes.add("+ " + FormatDate.lisible(date));
+        }
+        ((TextView) findViewById(R.id.texteAutresDates)).setText(String.join("\n", lignes));
     }
 
     private void afficherDates() {
@@ -166,7 +206,23 @@ public class FormulaireEvenementActivity extends BaseActivity {
         if (e.ville != null) {
             listeVille.setSelection(e.ville.ordinal());
         }
-        imageUrl = e.imageUrl;
+        photos.clear();
+        photos.addAll(e.imageUrls);
+        autresDates.clear();
+        for (Seance seance : e.seances) {
+            if (!seance.date.equals(e.dateDebut)) {
+                autresDates.add(seance.date);
+            }
+        }
+        afficherAutresDates();
+        List<String> lignes = new ArrayList<>();
+        for (Tarif t : e.tarifs) {
+            lignes.add(t.libelle + " = " + new java.math.BigDecimal(String.valueOf(t.prix))
+                    .stripTrailingZeros().toPlainString());
+        }
+        champTarifs.setText(String.join("\n", lignes));
+        champMax.setText(e.maxParCommande == null ? "" : String.valueOf(e.maxParCommande));
+        champRemise.setText(e.remise == null ? "" : String.valueOf(e.remise));
         afficherImage();
         dateDebut = LocalDateTime.parse(e.dateDebut);
         dateFin = LocalDateTime.parse(e.dateFin);
@@ -186,12 +242,46 @@ public class FormulaireEvenementActivity extends BaseActivity {
         requete.dateFin = dateFin.toString();
         requete.capacite = Integer.parseInt(texte(champCapacite));
         requete.categorieId = ((Categorie) listeTypes.getSelectedItem()).id;
-        requete.imageUrl = imageUrl;
+        requete.imageUrls = photos;
+        requete.imageUrl = photos.isEmpty() ? null : photos.get(0);
+        requete.autresDates = autresDates;
+        requete.tarifs = lireTarifs();
+        requete.maxParCommande = entier(champMax);
+        requete.remise = entier(champRemise);
         requete.ville = (Ville) listeVille.getSelectedItem();
         viewModel.enregistrer(evenementId, requete);
     }
 
+    private Integer entier(EditText champ) {
+        return texte(champ).isEmpty() ? null : Integer.valueOf(texte(champ));
+    }
+
+    // Une ligne par catégorie : "Adulte = 35". Retourne null si une ligne est fausse.
+    private List<Tarif> lireTarifs() {
+        List<Tarif> tarifs = new ArrayList<>();
+        for (String ligne : texte(champTarifs).split("\n")) {
+            if (ligne.trim().isEmpty()) {
+                continue;
+            }
+            String[] parties = ligne.split("=");
+            try {
+                double prix = Double.parseDouble(parties[1].trim().replace(',', '.'));
+                if (parties.length != 2 || parties[0].trim().isEmpty() || !(prix >= 0)) {
+                    return null;
+                }
+                tarifs.add(new Tarif(parties[0].trim(), prix));
+            } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+                return null;
+            }
+        }
+        return tarifs;
+    }
+
     private boolean formulaireValide() {
+        if (lireTarifs() == null) {
+            champTarifs.setError(getString(R.string.tarifs_invalides));
+            return false;
+        }
         if (!(estRempli(champTitre) & estRempli(champDescription)
                 & estRempli(champCapacite))) {
             return false;

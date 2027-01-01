@@ -28,6 +28,7 @@ public class MesInscriptionsActivity extends BaseActivity {
         activerRetour(barre);
 
         viewModel = new ViewModelProvider(this).get(EvenementViewModel.class);
+
         EvenementAdapter adapter = new EvenementAdapter(
                 R.layout.item_evenement,
                 e -> {
@@ -35,12 +36,14 @@ public class MesInscriptionsActivity extends BaseActivity {
                     intent.putExtra(Constantes.EXTRA_EVENEMENT_ID, e.id);
                     startActivity(intent);
                 },
-                e -> viewModel.annulerInscription(e.id, viewModel::chargerMesInscriptions),
-                e -> viewModel.basculerFavori(e.id, e.favori, viewModel::chargerMesInscriptions));
+                e -> viewModel.basculerFavori(e.id, e.favori, viewModel::chargerMesInscriptions), // auClicFavori
+                e -> viewModel.annulerInscription(e.id, viewModel::chargerMesInscriptions)          // auClicAnnuler
+        );
         ((RecyclerView) findViewById(R.id.liste)).setAdapter(adapter);
 
         observerEtat(viewModel, findViewById(R.id.progression));
-        viewModel.getInscriptions().observe(this, liste -> {
+
+        viewModel.getEvenementsInscrits().observe(this, liste -> {
             adapter.afficher(liste);
             findViewById(R.id.texteVide)
                     .setVisibility(liste.isEmpty() ? View.VISIBLE : View.GONE);

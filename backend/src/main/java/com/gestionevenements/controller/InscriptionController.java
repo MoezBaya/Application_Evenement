@@ -1,6 +1,8 @@
 package com.gestionevenements.controller;
 
-import com.gestionevenements.dto.EvenementReponse;
+import com.gestionevenements.dto.ReservationRequete;
+import com.gestionevenements.dto.ReservationReponse;
+import org.springframework.web.bind.annotation.RequestBody;
 import com.gestionevenements.dto.ParticipantReponse;
 import com.gestionevenements.service.InscriptionService;
 import java.security.Principal;
@@ -19,8 +21,10 @@ public class InscriptionController {
 
     @PostMapping("/evenements/{id}/inscription")
     @ResponseStatus(HttpStatus.CREATED)
-    public void sinscrire(@PathVariable("id") Long id, Principal principal) {
-        inscriptionService.sinscrire(id, principal.getName());
+    public void sinscrire(@PathVariable("id") Long id,
+                          @RequestBody(required = false) ReservationRequete requete,
+                          Principal principal) {
+        inscriptionService.sinscrire(id, requete, principal.getName());
     }
 
     @DeleteMapping("/evenements/{id}/inscription")
@@ -37,7 +41,7 @@ public class InscriptionController {
     }
 
     @GetMapping("/mes-inscriptions")
-    public List<EvenementReponse> mesInscriptions(Principal principal) {
+    public List<ReservationReponse> mesInscriptions(Principal principal) {
         return inscriptionService.mesInscriptions(principal.getName());
     }
 }

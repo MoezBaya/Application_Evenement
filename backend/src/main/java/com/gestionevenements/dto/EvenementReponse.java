@@ -1,5 +1,6 @@
 package com.gestionevenements.dto;
 
+import java.util.List;
 import com.gestionevenements.entity.Ville;
 
 import java.time.LocalDateTime;
@@ -20,4 +21,13 @@ public record EvenementReponse(
         String imageUrl,
         boolean inscrit,
         Ville ville ,
-        boolean favori) { }
+        boolean favori,
+        List<TarifDto> tarifs,
+        List<SeanceReponse> seances,
+        LocalDateTime prochaineDate,
+        Integer maxParCommande,
+        Integer remise,
+        List<String> imageUrls,
+        double noteMoyenne,
+        long nbAvis,
+        boolean nouveau) { }

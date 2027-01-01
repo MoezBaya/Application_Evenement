@@ -1,5 +1,9 @@
 [
     {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_comptes.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_comptes.xml"
+    },
+    {
         "merged": "com.gestionevenements.app-debug-41:/drawable_ic_retour.xml.flat",
         "source": "com.gestionevenements.app-main-43:/drawable/ic_retour.xml"
     },
@@ -10,6 +14,10 @@
     {
         "merged": "com.gestionevenements.app-debug-41:/layout_item_evenement_top.xml.flat",
         "source": "com.gestionevenements.app-main-43:/layout/item_evenement_top.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_dialogue_avis.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/dialogue_avis.xml"
     },
     {
         "merged": "com.gestionevenements.app-debug-41:/layout_activity_liste_simple.xml.flat",
@@ -32,8 +40,16 @@
         "source": "com.gestionevenements.app-main-43:/menu/menu_liste.xml"
     },
     {
+        "merged": "com.gestionevenements.app-debug-41:/layout_activity_reservation.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/activity_reservation.xml"
+    },
+    {
         "merged": "com.gestionevenements.app-debug-41:/menu_menu_navigation.xml.flat",
         "source": "com.gestionevenements.app-main-43:/menu/menu_navigation.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/layout_item_billet.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/layout/item_billet.xml"
     },
     {
         "merged": "com.gestionevenements.app-debug-41:/drawable_fond_rond.xml.flat",
@@ -102,6 +118,10 @@
     {
         "merged": "com.gestionevenements.app-debug-41:/layout_item_categorie_horizontale.xml.flat",
         "source": "com.gestionevenements.app-main-43:/layout/item_categorie_horizontale.xml"
+    },
+    {
+        "merged": "com.gestionevenements.app-debug-41:/drawable_ic_jumelles.xml.flat",
+        "source": "com.gestionevenements.app-main-43:/drawable/ic_jumelles.xml"
     },
     {
         "merged": "com.gestionevenements.app-debug-41:/drawable_fond_badge.xml.flat",

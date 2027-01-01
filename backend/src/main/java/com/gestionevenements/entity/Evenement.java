@@ -45,6 +45,35 @@ public class Evenement {
     @Column(name = "date_creation", updatable = false)
     private LocalDateTime dateCreation = LocalDateTime.now();
 
+    @ElementCollection
+    @CollectionTable(name = "evenement_tarifs", joinColumns = @JoinColumn(name = "evenement_id"))
+    private List<Tarif> tarifs = new ArrayList<>();
+
+    // Dates supplémentaires, en plus de dateDebut
+    @ElementCollection
+    @CollectionTable(name = "evenement_dates", joinColumns = @JoinColumn(name = "evenement_id"))
+    @Column(name = "date_seance")
+    private List<LocalDateTime> autresDates = new ArrayList<>();
+
+    @Column(name = "max_par_commande")
+    private Integer maxParCommande;
+
+    private Integer remise;
+
+    @Column(name = "date_promo")
+    private LocalDateTime datePromo;
+
+    public List<LocalDateTime> seances() {
+        List<LocalDateTime> toutes = new ArrayList<>(autresDates);
+        toutes.add(dateDebut);
+        return toutes.stream().distinct().sorted().toList();
+    }
+
+    // Dernière publication : création ou nouvelle promo
+    public LocalDateTime datePublication() {
+        return datePromo != null && datePromo.isAfter(dateCreation) ? datePromo : dateCreation;
+    }
+
     @OneToMany(mappedBy = "evenement", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ImageEvenement> images = new ArrayList<>();
 }
